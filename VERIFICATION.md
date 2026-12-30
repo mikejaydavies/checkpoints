@@ -9,7 +9,7 @@ The three acceptance states are separate and must not be read as one combined si
 | Acceptance state | Status | Basis |
 | --- | --- | --- |
 | Technical checks | Recorded externally | The package records no test result. Current commands, exit codes, counts, output hashes, order audit and final index live outside the package in `evidence/round-b5-run-summary.json` and `evidence/final-evidence-index-b5.json` |
-| Independent review | Pending for this candidate | The earlier 0.1.0 candidate had an independent verdict of CLEARED. Rounds A, A2, B, B2, B3, B4 and B5 changed the candidate, so a fresh independent review is required. The B4 review returned CHANGES_REQUESTED and the manifest records `pending_final_review` |
+| Independent review | Bound to each candidate | The B5 code candidate was CLEARED at manifest `61a5f9848f55824c9f6ab43faf8ef3b83be08308b8755de9fb211d552801c579`. Media and documentation changes create a new candidate and require a fresh verdict bound to its manifest in the release PR |
 | Human acceptance | Pending | Visibility, accuracy, usefulness and noise need the user's own verdict in real use |
 
 ## Evidence index
@@ -51,7 +51,7 @@ These pointers remain visible so earlier evidence can be read without confusing 
 - The candidate-guide test is named `test_b3_repository_guide_has_no_anticipatory_results`. It reads the real repository guide and uses `@unittest.skipUnless` with the reason `repository guide is not installed with the skill folder`. It never substitutes a constant for that guide.
 - The validator fixture is named `SYNTHETIC_STATIC_VERIFICATION` and its test is named `test_b3_static_guide_validator_synthetic_fixture`. The fixture is used only for synthetic validator checks, not for candidate-guide validation.
 - The acceptance rule requires 83 source tests with zero skips. It requires 83 discovered installed tests with 82 passes and one named skip. An installed result must report that skip rather than claim 83 passes.
-- The B4 disposition records CHANGES_REQUESTED and supersession by B5. The main ledger marks B5 as a candidate, not as consolidated, until the parent records the fresh B5 review.
+- The B4 disposition records CHANGES_REQUESTED and supersession by B5. The B5 independent review returned CLEARED for manifest `61a5f9848f55824c9f6ab43faf8ef3b83be08308b8755de9fb211d552801c579`. That verdict did not approve publication or live installation.
 
 ## Round-B4 portability addendum
 
@@ -82,7 +82,7 @@ The following remain outside the evidence boundary:
 - Public GitHub hub installation and publication of `checkpoints`, which require separate approval.
 - Real browser chrome zoom, which differs from the CSS zoom mechanism.
 - Comparative model evals for the STE-aligned report contract, which remain deferred and unrun.
-- Fresh independent review of the round-A, round-A2, round-B, round-B2, round-B3, round-B4 and round-B5 changes.
+- Fresh independent review of media and documentation changes after B5.
 - Human acceptance of visibility, accuracy, usefulness and noise.
 - Full ASD-STE100 dictionary, grammar or certification review. The package records not assessed and not claimed.
 - The no-follow and directory-descriptor guarantees on hosts that do not provide those primitives.
@@ -124,4 +124,29 @@ PYTHONDONTWRITEBYTECODE=1 python3 audit_b5_order.py
 PYTHONDONTWRITEBYTECODE=1 python3 verify_final_index.py
 ```
 
-`MANIFEST.json` binds the exact 12-file package path set and hashes plus `evidence/round-b5/local-summary-1.json` and `evidence/round-b5/final-checks-1.json`. Current verification outputs and the diffs are indexed by `evidence/round-b5-run-summary.json` and `evidence/final-evidence-index-b5.json`.
+The B5 `MANIFEST.json` bound the exact 12-file package path set and hashes plus `evidence/round-b5/local-summary-1.json` and `evidence/round-b5/final-checks-1.json`. Current verification outputs and the diffs are indexed by `evidence/round-b5-run-summary.json` and `evidence/final-evidence-index-b5.json`. The media release candidate rebuilds the manifest for the complete inventory, including the media and corrected documentation.
+
+## Media release candidate addendum
+
+Candidate: `milestone-summaries` 0.2.0 with rebuilt media. Licence: MIT.
+
+### Acceptance states
+
+| Acceptance state | Status | Basis |
+| --- | --- | --- |
+| Technical checks | Recorded externally | The B5 evidence pointers above remain unchanged. Release-candidate commands and readbacks are indexed in the release PR |
+| Independent review | Bound to each candidate | The B5 code verdict does not cover new media or documentation. The release PR records the verdict for the exact new manifest |
+| Human acceptance | Pending | Visibility, accuracy, usefulness and noise still need the user's own verdict in real use |
+| Public GitHub install | Unverified | The repository exists, but no public hub installation is claimed |
+
+### Media inventory
+
+The candidate adds ten PNG files under `media/` and `media/README.md`. The release manifest covers those files and the corrected documentation. The media guide lists every image hash, the carousel order and the evidence limits.
+
+### Repository status
+
+The public repository is `https://github.com/mikejaydavies/checkpoints`. Earlier statements that no repository had been created are superseded by this addendum. A branch, merge, tag and GitHub release remain separate decisions. No tag or release is created by this document.
+
+### Additional evidence limits
+
+Actual X feed cropping, physical phones, screen readers, performance profiling, real host themes and human acceptance remain unverified. Hashes and micro-labels are intended for expand-to-read viewing. The local evidence pack is not included in the public images.

@@ -3,21 +3,65 @@
   "package": "milestone-summaries",
   "version": "0.2.0",
   "license": "MIT",
-  "generated_at": "2026-12-30T12:31:03.717079+00:00",
+  "generated_at": "2026-12-30T19:07:28.401576+00:00",
   "coverage": "Every file under the package root except MANIFEST.json, generated caches and distribution archives. Review and handoff files live outside the package root.",
-  "file_count": 12,
+  "file_count": 23,
   "files": {
     "LICENSE": {
       "bytes": 1071,
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
     "README.md": {
-      "bytes": 5474,
-      "sha256": "a3d4a52dacdfe6f0060d5ee814acb31fd217ce183421b00805541bffc77b195c"
+      "bytes": 5861,
+      "sha256": "7e75c42bd6f287d592643bad1e0b9a917933a185fa70e0601f3b50e2fe67ff85"
     },
     "VERIFICATION.md": {
-      "bytes": 8844,
-      "sha256": "0e4991415be8a296749f41b8b89e46d89484d2a7abea4708eaececafaa783093"
+      "bytes": 10601,
+      "sha256": "345b034a9be53cec8076967758ec0ffcf50651ed6b9cfab47eb435a54e8c075a"
+    },
+    "media/README.md": {
+      "bytes": 3404,
+      "sha256": "178446b27fd65dacd2265b09678caa8185fd335ee88d3f04710fa06c24394b6c"
+    },
+    "media/repository-01-progress-light.png": {
+      "bytes": 191862,
+      "sha256": "9272783bb0f2a22d2ac3a90849e2b8cbb0b4b59756cf716c5cc30cc0c4ec2389"
+    },
+    "media/repository-02-evidence-dark.png": {
+      "bytes": 230725,
+      "sha256": "95395fa2761912c62276205b2c78dcbb343851a6a2e58d03606e806940449084"
+    },
+    "media/repository-03-next-steps-phone.png": {
+      "bytes": 199022,
+      "sha256": "2edaeffb4e9e3a568a0b75a9359e513c57b39f150b7decf8aaa074629007c676"
+    },
+    "media/repository-04-finish-dark.png": {
+      "bytes": 183664,
+      "sha256": "e69acf00f33350b6b001d886e0a80dae9b723ce51f714f9cc5d206416532c575"
+    },
+    "media/repository-contact-sheet.png": {
+      "bytes": 343802,
+      "sha256": "5f67f3fde6a24a12bd69a386366ba36364a669b4fe7c1cae8fce572f8ed895ed"
+    },
+    "media/x-01-progress-light.png": {
+      "bytes": 203451,
+      "sha256": "694d3b324da8fc4c4b85958fbf751544496c80d7d34aa5b52aa4364355eccabe"
+    },
+    "media/x-02-evidence-dark.png": {
+      "bytes": 256143,
+      "sha256": "05a2614e5c3659a97456282f598285bb37edb6bc579723cda309a823a64d72dc"
+    },
+    "media/x-03-next-steps-phone.png": {
+      "bytes": 218398,
+      "sha256": "2ec8ec6a5f42bba7a116af5c47ca2727036a6ab9bd86801d767f69b629dc70bb"
+    },
+    "media/x-04-finish-dark.png": {
+      "bytes": 201912,
+      "sha256": "31aa0d2a7e8809080e90994d1e81e29be45f1d98ac77a48fc01e92307976d3db"
+    },
+    "media/x-carousel-contact-sheet.png": {
+      "bytes": 372362,
+      "sha256": "43ca8ee13a058f898640257539a6f663d57b312abcfdc038f2cc4b765141ff18"
     },
     "skills/productivity/milestone-summaries/SKILL.md": {
       "bytes": 16258,
@@ -28,8 +72,8 @@
       "sha256": "9a10ec3192da46120d236094ad27574d034c9ecbb9a1226dd5e2bd9c465dfcda"
     },
     "skills/productivity/milestone-summaries/references/install.md": {
-      "bytes": 3822,
-      "sha256": "e7a9ae31fdc6ae59f5fdc8fe3cddaf2e5f08a6556190d83390249de1fb8013e1"
+      "bytes": 3821,
+      "sha256": "c9c89217b8058c4d91e1186bd25212f34f11f62bdb94e822b2bd8cf3f322f45e"
     },
     "skills/productivity/milestone-summaries/references/license.md": {
       "bytes": 1071,
@@ -58,15 +102,17 @@
   },
   "verification": {
     "technical_status": "recorded_externally",
-    "independent_review": "pending_final_review",
+    "independent_review": "recorded_externally",
+    "independent_review_scope": "Exact release candidate manifest, media and documentation; verdict recorded in the release PR",
     "human_acceptance": "pending",
     "public_github_install": "unverified",
     "browser_evidence": "historical",
     "fresh_browser_clearance": false,
-    "evidence_root": "evidence/round-b5",
-    "local_summary_path": "evidence/round-b5/local-summary-1.json",
-    "local_summary_sha256": "374a35f9f1b21b7890dfc3f50c14277f09ebf5666a71a807a2ce47b2ec27caaa",
-    "final_checks_path": "evidence/round-b5/final-checks-1.json",
-    "final_checks_sha256": "e356e672c6ab692e166166fd76df36edcec97e50d65e31f6789a586a4bf47c16"
+    "media_evidence": "Round-3 media index verification recorded externally",
+    "evidence_root": "evidence",
+    "local_summary_path": "evidence/local-summary-1.json",
+    "local_summary_sha256": "6e5b11c510384f59ea13b5def6144b8a6a3f84cf28abe4e52801665fe6f650df",
+    "final_checks_path": "evidence/final-checks-1.json",
+    "final_checks_sha256": "4cc1f9b35af84c3fc33da3d725c779ab788f910c90cd7a7568c9eed655f4a30d"
   }
 }

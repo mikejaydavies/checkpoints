@@ -30,13 +30,13 @@ If `HERMES_HOME` points to another Hermes home, set `$hermesHome` to that path b
 
 ## Public GitHub
 
-After the repository is public, install one skill with:
+The repository is public at `https://github.com/mikejaydavies/checkpoints`. The intended install form is:
 
 ```bash
-hermes skills install OWNER/checkpoints/skills/productivity/milestone-summaries
+hermes skills install mikejaydavies/checkpoints/skills/productivity/milestone-summaries
 ```
 
-Replace `OWNER` with the real owner. The intended repository name is `checkpoints`. No repository has been created and publication requires separate approval.
+Public hub installation is unverified. Publication and live installation require separate approval.
 
 Hermes copies `SKILL.md` and the support files it references. Keep `templates/summary.html`, `scripts/render_checkpoint.py`, `references/license.md` and `references/ste.md` with the skill. The licence travels inside the skill so a hub install retains it. The STE-aligned style profile in `references/ste.md` records the local rule checks and the manual review limits.
 
