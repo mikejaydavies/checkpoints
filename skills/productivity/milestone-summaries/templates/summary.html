@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TASK_TITLE}} · {{CHECKPOINT_LABEL}}</title>
+  <style>
+    .summary{display:grid;gap:12px;color:var(--foreground, #1f2328);line-height:1.45;overflow-wrap:anywhere}
+    .summary h1{font-size:1.15rem;line-height:1.25;margin:0}
+    .summary p{margin:0}
+    .meta{color:var(--muted-foreground, #59636e);font-size:.9rem}
+    .track{height:8px;background:var(--border, #d0d7de);border-radius:999px;overflow:hidden}
+    .fill{height:100%;width:{{PERCENT}}%;background:var(--accent, #0969da);border-radius:999px}
+    .section{border-top:1px solid var(--border, #d0d7de);padding-top:10px;display:grid;gap:4px}
+    .label{color:var(--muted-foreground, #59636e);font-size:.82rem;font-weight:600}
+    .estimate{border-left:3px solid var(--accent, #0969da);padding-left:10px}
+    .evidence{color:var(--muted-foreground, #59636e);font-size:.78rem;overflow-wrap:anywhere}
+    .list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+    .list li{display:grid;gap:2px}
+    .stage{color:var(--muted-foreground, #59636e);font-size:.78rem;font-weight:600}
+    .kind{color:var(--accent, #0969da);font-size:.78rem;font-weight:600}
+    .empty{color:var(--muted-foreground, #59636e)}
+    code{font-family:inherit}
+  </style>
+</head>
+<body>
+  <main class="summary" aria-labelledby="task-title">
+    <header>
+      <h1 id="task-title">{{TASK_TITLE}}</h1>
+      <p class="meta">{{LANE}} · {{CHECKPOINT_LABEL}} · {{PERCENT}}% complete</p>
+    </header>
+    <div class="track" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{PERCENT}}" aria-valuetext="{{ARIA_VALUE_TEXT}}">
+      <div class="fill"></div>
+    </div>
+    <section class="section" aria-label="Completed work">
+      <div class="label">Completed</div>
+      <p>{{COMPLETED}}</p>
+    </section>
+    <section class="section" aria-label="Verified evidence">
+      <div class="label">Verified</div>
+      <p>{{VERIFIED}}</p>
+    </section>
+    <section class="section" aria-label="Next steps">
+      <div class="label">Next steps</div>
+      {{NEXT_STEPS_HTML}}
+    </section>
+    <section class="section" aria-label="What I need from you">
+      <div class="label">What I need from you</div>
+      {{USER_INPUT_HTML}}
+    </section>
+    <section class="section" aria-label="Blockers">
+      <div class="label">Blockers</div>
+      <p>{{BLOCKERS}}</p>
+    </section>
+    <p class="estimate"><strong>Estimate:</strong> {{ESTIMATE}}</p>
+    <footer class="evidence">Generated {{GENERATED_AT}} · Evidence class {{EVIDENCE_CLASS}}</footer>
+  </main>
+</body>
+</html>

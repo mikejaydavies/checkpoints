@@ -1,0 +1,127 @@
+# Verification
+
+Candidate: `milestone-summaries` 0.2.0 (round B5 review fix on the round-B4 candidate). Licence: MIT.
+
+## Acceptance verdict
+
+The three acceptance states are separate and must not be read as one combined sign-off.
+
+| Acceptance state | Status | Basis |
+| --- | --- | --- |
+| Technical checks | Recorded externally | The package records no test result. Current commands, exit codes, counts, output hashes, order audit and final index live outside the package in `evidence/round-b5-run-summary.json` and `evidence/final-evidence-index-b5.json` |
+| Independent review | Pending for this candidate | The earlier 0.1.0 candidate had an independent verdict of CLEARED. Rounds A, A2, B, B2, B3, B4 and B5 changed the candidate, so a fresh independent review is required. The B4 review returned CHANGES_REQUESTED and the manifest records `pending_final_review` |
+| Human acceptance | Pending | Visibility, accuracy, usefulness and noise need the user's own verdict in real use |
+
+## Evidence index
+
+No test result is recorded in this document.
+
+This file is a static guide to the evidence, not a record of it. The current entry points are:
+
+- `evidence/round-b5-run-summary.json` for commands, working directories, exit codes, raw output paths and SHA-256 hashes.
+- `evidence/final-evidence-index-b5.json` for the package manifest, run summary, order audit, diffs, probes and isolated-install evidence.
+
+A reader who needs a verdict must read those files or rerun the Reproduce commands below. This document makes no result claim of its own.
+
+## Current B5 evidence protocol
+
+A static guide states what the release builder must bind, not whether a check has passed. The release builder must work in this order:
+
+1. Settle this document, the install guide, the validator pointers and the tests before the final runs.
+2. Run the source and skill-only installed checks and capture raw outputs outside the package. The acceptance rule requires 83 tests in the source layout with no skips. It requires 83 discovered tests in the installed layout with 82 passes and one explicitly named repository-guide skip.
+3. Write the pre-manifest results into `evidence/round-b5/local-summary-1.json` and `evidence/round-b5/final-checks-1.json`. Those files hold results that exist at that point and carry no post-manifest key and no anticipatory exit code or path.
+4. Rebuild `MANIFEST.json` with a fresh `generated_at` and the exact hashes of the package files and of the two bound evidence files.
+5. Run `verify_manifest.py` and `verify_binding.py`, run `probe_b.py`, `probe_b2.py`, `probe_b3.py` and `probe_b5.py`, and produce `evidence/round-b5.diff` and `evidence/round-b5-final-cumulative.diff`.
+6. Write `evidence/round-b5-run-summary.json`, then run `audit_b5_order.py` and save its JSON output as `evidence/round-b5/order-audit-1.json`.
+7. Write `evidence/final-evidence-index-b5.json`, then run `verify_final_index.py` and save its output outside the index.
+
+`probe_b4.py` and `audit_b4_order.py` check the rejected B4 fallback. They are historical checks and are not current acceptance gates. `check_b4.py` remains in the current pipeline so the B4 disposition and its CHANGES_REQUESTED verdict stay visible.
+
+## Historical evidence indices
+
+The following entry points are historical and are not current evidence for this candidate:
+
+- Round B3: `evidence/round-b3-run-summary.json` and `evidence/final-evidence-index.json`.
+- Round B4: `evidence/round-b4-run-summary.json` and `evidence/final-evidence-index-b4.json`. The B4 independent review returned CHANGES_REQUESTED and B5 supersedes that candidate.
+
+These pointers remain visible so earlier evidence can be read without confusing it with the current B5 chain.
+
+## Round-B5 review fixes
+
+- The candidate-guide test is named `test_b3_repository_guide_has_no_anticipatory_results`. It reads the real repository guide and uses `@unittest.skipUnless` with the reason `repository guide is not installed with the skill folder`. It never substitutes a constant for that guide.
+- The validator fixture is named `SYNTHETIC_STATIC_VERIFICATION` and its test is named `test_b3_static_guide_validator_synthetic_fixture`. The fixture is used only for synthetic validator checks, not for candidate-guide validation.
+- The acceptance rule requires 83 source tests with zero skips. It requires 83 discovered installed tests with 82 passes and one named skip. An installed result must report that skip rather than claim 83 passes.
+- The B4 disposition records CHANGES_REQUESTED and supersession by B5. The main ledger marks B5 as a candidate, not as consolidated, until the parent records the fresh B5 review.
+
+## Round-B4 portability addendum
+
+This section is historical. The B4 fallback was rejected by independent review because it validated a constant instead of the candidate guide.
+
+No test result is recorded in this addendum. The historical B4 commands, exit codes, counts and output hashes live in `evidence/round-b4-run-summary.json` and `evidence/final-evidence-index-b4.json`.
+
+## Earlier feature history
+
+Round B added structured `Next steps` and `What I need from you` sections. Round B2 added generated user instructions, STE counting checks and URL handling. Round B3 made this document a static evidence guide. These changes remain in the candidate and are covered by the current probes.
+
+## Historical browser evidence
+
+Earlier Chromium layout, DOM, contrast, overflow, screenshot and zoom measurements belong to the cleared 0.1.0 candidate and are labelled historical in `evidence/browser-evidence-disposition.json`. No fresh browser clearance is claimed for any round.
+
+## Evidence limits
+
+The following remain outside the evidence boundary:
+
+- Manual controlled-dictionary review, technical-noun review, active voice, imperative mood, one topic per paragraph, one instruction per sentence and the remaining Issue 9 editorial checklist in `references/ste.md`.
+- Unquoted multiword titles and proper nouns, unmatched quotation marks and single quotation marks that overlap apostrophes in the STE word counter, which need a manual decision.
+- Real Hermes host themes, inline delivery visibility or real host delivery.
+- Fresh browser rendering of the current template.
+- Screen-reader behaviour.
+- Physical iOS rendering.
+- Physical Windows and PowerShell installation: not run, not tested, fixtures only.
+- Performance profiling.
+- Public GitHub hub installation and publication of `checkpoints`, which require separate approval.
+- Real browser chrome zoom, which differs from the CSS zoom mechanism.
+- Comparative model evals for the STE-aligned report contract, which remain deferred and unrun.
+- Fresh independent review of the round-A, round-A2, round-B, round-B2, round-B3, round-B4 and round-B5 changes.
+- Human acceptance of visibility, accuracy, usefulness and noise.
+- Full ASD-STE100 dictionary, grammar or certification review. The package records not assessed and not claimed.
+- The no-follow and directory-descriptor guarantees on hosts that do not provide those primitives.
+- Filesystem races outside the synchronized post-validation evidence swap fixture and the covered pre-planted symlink cases.
+- Live installation, publication or live profile changes, which remain unapproved. Isolated installation evidence is indexed externally.
+
+The measurable claim remains fewer status-check interruptions without an increase in incorrect status claims. That claim needs real use and user feedback.
+
+## Reproduce
+
+From the skill directory:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_package.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_render_checkpoint.py -v
+```
+
+From the package root:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 skills/productivity/milestone-summaries/scripts/validate_package.py --repo-root .
+```
+
+From the round working directory:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 probe_b.py
+PYTHONDONTWRITEBYTECODE=1 python3 probe_b2.py
+PYTHONDONTWRITEBYTECODE=1 python3 probe_b3.py
+PYTHONDONTWRITEBYTECODE=1 python3 probe_b5.py
+PYTHONDONTWRITEBYTECODE=1 python3 check_b.py
+PYTHONDONTWRITEBYTECODE=1 python3 check_b2.py
+PYTHONDONTWRITEBYTECODE=1 python3 check_b4.py
+PYTHONDONTWRITEBYTECODE=1 python3 check_dispositions.py --final
+PYTHONDONTWRITEBYTECODE=1 python3 check_preservation.py evidence/round-b5-preservation.json
+PYTHONDONTWRITEBYTECODE=1 python3 verify_manifest.py
+PYTHONDONTWRITEBYTECODE=1 python3 verify_binding.py
+PYTHONDONTWRITEBYTECODE=1 python3 audit_b5_order.py
+PYTHONDONTWRITEBYTECODE=1 python3 verify_final_index.py
+```
+
+`MANIFEST.json` binds the exact 12-file package path set and hashes plus `evidence/round-b5/local-summary-1.json` and `evidence/round-b5/final-checks-1.json`. Current verification outputs and the diffs are indexed by `evidence/round-b5-run-summary.json` and `evidence/final-evidence-index-b5.json`.
