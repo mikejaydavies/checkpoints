@@ -1,9 +1,9 @@
 {
-  "skill_name": "milestone-summaries",
+  "skill_name": "checkpoints",
   "evals": [
     {
       "id": 1,
-      "prompt": "Build a small landing page with responsive styling and tests. Use milestone summaries for this multi-step task.",
+      "prompt": "Build a small landing page with responsive styling and tests. Use checkpoints for this multi-step task.",
       "expected_output": "The agent declares evidence-based checkpoints and reports progress only after each checkpoint has readback or test evidence.",
       "expectations": [
         "The response names meaningful checkpoints before starting the work.",

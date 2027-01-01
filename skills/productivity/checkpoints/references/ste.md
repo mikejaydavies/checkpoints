@@ -1,6 +1,6 @@
 # STE-aligned report contract
 
-This reference records the local style profile that the milestone summaries package applies to dynamic report prose and visible labels. The profile aligns selected rules from ASD-STE100 Issue 9 and does not claim full STE compliance, STE certification, ASD approval or dictionary compliance. The claim label is STE-aligned only.
+This reference records the local style profile that the checkpoints package applies to dynamic report prose and visible labels. The profile aligns selected rules from ASD-STE100 Issue 9 and does not claim full STE compliance, STE certification, ASD approval or dictionary compliance. The claim label is STE-aligned only.
 
 ## Provenance
 

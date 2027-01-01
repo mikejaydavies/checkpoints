@@ -1,72 +1,119 @@
 {
   "manifest_version": 1,
-  "package": "milestone-summaries",
+  "package": "checkpoints",
   "version": "0.2.0",
   "license": "MIT",
-  "generated_at": "2026-12-30T12:31:03.717079+00:00",
+  "generated_at": "2027-01-01T18:30:50.197833+00:00",
   "coverage": "Every file under the package root except MANIFEST.json, generated caches and distribution archives. Review and handoff files live outside the package root.",
-  "file_count": 12,
+  "file_count": 23,
   "files": {
     "LICENSE": {
       "bytes": 1071,
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
     "README.md": {
-      "bytes": 5474,
-      "sha256": "a3d4a52dacdfe6f0060d5ee814acb31fd217ce183421b00805541bffc77b195c"
+      "bytes": 5958,
+      "sha256": "c5421739dca710ea84946913ea7407ab7543aee3dd6571c1c74fe787f57e5019"
     },
     "VERIFICATION.md": {
-      "bytes": 8844,
-      "sha256": "0e4991415be8a296749f41b8b89e46d89484d2a7abea4708eaececafaa783093"
+      "bytes": 11694,
+      "sha256": "ce484fa85db6c9a6d5d8b155e471268999a8f2d829234d4b6997ca8ff5295ce3"
     },
-    "skills/productivity/milestone-summaries/SKILL.md": {
-      "bytes": 16258,
-      "sha256": "2aa95fdf5149b896b002f2b4d2f0b3d5da661cfa4ad9fa177b19b561486c6d6b"
+    "media/README.md": {
+      "bytes": 4294,
+      "sha256": "49bce8abae7a6237678c6af306fc085a04b0dbc492284499d61df60f734d201b"
     },
-    "skills/productivity/milestone-summaries/evals/evals.json": {
-      "bytes": 8162,
-      "sha256": "9a10ec3192da46120d236094ad27574d034c9ecbb9a1226dd5e2bd9c465dfcda"
+    "media/repository-01-progress-light.png": {
+      "bytes": 206217,
+      "sha256": "9081de569dda2a6d47714964a6774ec06e767b34ca1a31a9ffa9d5929e5c0e91"
     },
-    "skills/productivity/milestone-summaries/references/install.md": {
-      "bytes": 3822,
-      "sha256": "e7a9ae31fdc6ae59f5fdc8fe3cddaf2e5f08a6556190d83390249de1fb8013e1"
+    "media/repository-02-evidence-dark.png": {
+      "bytes": 233891,
+      "sha256": "9db8303f50e993625ffb5a8d907c36dfacf71952d551f99152173f4f9d451d8f"
     },
-    "skills/productivity/milestone-summaries/references/license.md": {
+    "media/repository-03-next-steps-phone.png": {
+      "bytes": 212006,
+      "sha256": "541aed3aa4d33123d8805f9fba1bd65bbe67167772d2a08fdde321f83b00f7f4"
+    },
+    "media/repository-04-finish-dark.png": {
+      "bytes": 190732,
+      "sha256": "9900d9e5f8c5763dd9a04e90501b342a022cca80f527a4b6b4665758b91427c4"
+    },
+    "media/repository-contact-sheet.png": {
+      "bytes": 364050,
+      "sha256": "be3264e1e91b69166e09aaae675acf0b28d63010d3037c3414c6bdc5da53281d"
+    },
+    "media/x-01-progress-light.png": {
+      "bytes": 215687,
+      "sha256": "659b34d7d75da9d6ddf8a378799e79063eebc1cb567409a8354d0169c9d786db"
+    },
+    "media/x-02-evidence-dark.png": {
+      "bytes": 253296,
+      "sha256": "e01500e3830475e1c616b27a266506c224cd1bdba24fb5e71117911791618389"
+    },
+    "media/x-03-next-steps-phone.png": {
+      "bytes": 229280,
+      "sha256": "f9299651075255a956aade16278ed80211189bbeeacfabad21470f41e1ebd394"
+    },
+    "media/x-04-finish-dark.png": {
+      "bytes": 205399,
+      "sha256": "d9c43900e3aebb1493581a60a75fe77164a92eba9feab2ae05641e36d9725fe0"
+    },
+    "media/x-carousel-contact-sheet.png": {
+      "bytes": 388101,
+      "sha256": "6d7d371c620d32ec8a3ccaa0367a6d8db3e256b8d7030c72ad1fad482f5c291d"
+    },
+    "skills/productivity/checkpoints/SKILL.md": {
+      "bytes": 16242,
+      "sha256": "72df41fc654ef9c12ec88aa0d656aa958637c100bfae3dab025c861410ed55ca"
+    },
+    "skills/productivity/checkpoints/evals/evals.json": {
+      "bytes": 8146,
+      "sha256": "74eee1b05c664c124adf1781c5d73e512203e8e762fb41079f9ee764758777fc"
+    },
+    "skills/productivity/checkpoints/references/install.md": {
+      "bytes": 3883,
+      "sha256": "7b405275028612647b4856174e861c7cd1ebdf8b1057fc00413d825ee998de3a"
+    },
+    "skills/productivity/checkpoints/references/license.md": {
       "bytes": 1071,
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
-    "skills/productivity/milestone-summaries/references/ste.md": {
-      "bytes": 6440,
-      "sha256": "094e75b6d6fced2a499466e7488dd2d221cc80c38bbdda344ff7435428141af4"
+    "skills/productivity/checkpoints/references/ste.md": {
+      "bytes": 6432,
+      "sha256": "86e120e7a0b45275b95bfd528890e9567a14bdc3d252783ef35444057a78ed89"
     },
-    "skills/productivity/milestone-summaries/scripts/render_checkpoint.py": {
+    "skills/productivity/checkpoints/scripts/render_checkpoint.py": {
       "bytes": 41869,
       "sha256": "b3237e11ff4786755a083612b204f91027079fec9083c3d98f772b9d9c57828b"
     },
-    "skills/productivity/milestone-summaries/scripts/test_render_checkpoint.py": {
-      "bytes": 81696,
-      "sha256": "135fecc4e33634267bf81d4b4c00b2a0e5dfd06b8189587002e9772d7cc25c7d"
+    "skills/productivity/checkpoints/scripts/test_render_checkpoint.py": {
+      "bytes": 81676,
+      "sha256": "8afdbbdc73f5b9f2e7a700a30c2917cd26a816153c3a11e3d8141e19398e0eba"
     },
-    "skills/productivity/milestone-summaries/scripts/validate_package.py": {
-      "bytes": 16880,
-      "sha256": "9178d35c572881657358ee9d7e905d8473d9d3024bcd70564f0b8e5e96db3522"
+    "skills/productivity/checkpoints/scripts/validate_package.py": {
+      "bytes": 16866,
+      "sha256": "356c1f8f5fd707904d748c62b1034c84767bcd4c34f0ef2d0fa2b6ac1ed8c464"
     },
-    "skills/productivity/milestone-summaries/templates/summary.html": {
+    "skills/productivity/checkpoints/templates/summary.html": {
       "bytes": 2708,
       "sha256": "5f893ef16e168e5c24f5be78abfa94bdad989e7c0a51a49e775ca99faa1ee73e"
     }
   },
   "verification": {
     "technical_status": "recorded_externally",
-    "independent_review": "pending_final_review",
+    "independent_review": "recorded_externally",
+    "independent_review_scope": "Exact checkpoints package, install-path and media candidate manifest and tree; fresh verdict required in the release PR",
     "human_acceptance": "pending",
     "public_github_install": "unverified",
-    "browser_evidence": "historical",
+    "browser_evidence": "blood-3 local Chromium evidence recorded externally",
     "fresh_browser_clearance": false,
-    "evidence_root": "evidence/round-b5",
-    "local_summary_path": "evidence/round-b5/local-summary-1.json",
-    "local_summary_sha256": "374a35f9f1b21b7890dfc3f50c14277f09ebf5666a71a807a2ce47b2ec27caaa",
-    "final_checks_path": "evidence/round-b5/final-checks-1.json",
-    "final_checks_sha256": "e356e672c6ab692e166166fd76df36edcec97e50d65e31f6789a586a4bf47c16"
+    "media_evidence": "Blood-3 media and rename-preservation evidence recorded externally",
+    "evidence_root": "evidence/checkpoints-rename",
+    "local_summary_path": "evidence/checkpoints-rename/local-summary.json",
+    "local_summary_sha256": "1f9ee3567ca6b1ba19448ea3f07532f134d6b4887206f6a0298591f52dcb163b",
+    "final_checks_path": "evidence/checkpoints-rename/final-checks.json",
+    "final_checks_sha256": "49434bc1487c3d2c407e90f94dd2e153ec41ad334298b79f40f5960a03378432",
+    "historical_evidence": "B5 pointers in VERIFICATION.md are historical and do not cover this rename"
   }
 }

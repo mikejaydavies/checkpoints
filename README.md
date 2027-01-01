@@ -1,17 +1,17 @@
-# Milestone summaries
+# Checkpoints
 
 A portable Hermes skill for evidence-based progress cards during interactive multi-step work. It bundles a standard-library Python renderer, a static HTML template with standalone CSS fallbacks, tests and installation notes for POSIX shells and Windows PowerShell. It needs no plugin, account, credential or network service.
 
 ## Status
 
-Candidate package version 0.2.0 (round B2 on the round-B candidate). The original installation is separate. Installation, publication and production rollout require explicit approval from the repository owner. See `VERIFICATION.md` for the acceptance verdict, local results and remaining gates.
+Candidate package version 0.2.0 with Anomaly/Blood-styled preview media. The public repository is `mikejaydavies/checkpoints`. Installation, publication and production rollout require explicit approval from the repository owner. See `VERIFICATION.md` for the acceptance states and remaining gates.
 
 Version 0.2.0 adds an STE-aligned report contract under local profile `ASD-STE100-ISSUE9-LOCAL-V1` and structured `Next steps` and `What I need from you` sections. Each user input produces a clear instruction sentence, and every generated request is checked in procedural mode under rule 5.1. Task title also has a descriptive STE check. The card declares STE-aligned only, with dictionary status not assessed, certification not claimed and manual review required. It makes no claim of full ASD-STE100 compliance or certification.
 
 ## Package layout
 
 ```text
-skills/productivity/milestone-summaries/
+skills/productivity/checkpoints/
 ├── SKILL.md
 ├── evals/evals.json
 ├── references/
@@ -25,6 +25,16 @@ skills/productivity/milestone-summaries/
 └── templates/summary.html
 ```
 
+## Preview images
+
+The rebuilt examples use synthetic card data and illustrative layouts styled after Anomaly staff's Blood product release imagery. Host themes and fonts vary. Checkpoint copy, data, renderer and template are unchanged.
+
+![Repository preview](media/repository-contact-sheet.png)
+
+![X carousel preview](media/x-carousel-contact-sheet.png)
+
+See `media/README.md` for individual images, carousel order, hashes and evidence limits.
+
 ## Structured report contract
 
 Replace the free-text next field with two repeatable arguments:
@@ -36,13 +46,13 @@ The card always renders `Next steps` and `What I need from you` once each with m
 
 ## Install
 
-See `skills/productivity/milestone-summaries/references/install.md` for local POSIX and Windows PowerShell install shapes, plus the public GitHub shape. A public install uses this form after the repository exists:
+See `skills/productivity/checkpoints/references/install.md` for local POSIX and Windows PowerShell install shapes, plus the public GitHub shape. A public install uses this form after the repository exists:
 
 ```bash
-hermes skills install OWNER/REPO/skills/productivity/milestone-summaries
+hermes skills install mikejaydavies/checkpoints/skills/productivity/checkpoints
 ```
 
-Replace `OWNER/REPO` with the real repository. No public repository has been created by this candidate.
+The repository is public at `https://github.com/mikejaydavies/checkpoints`. Public hub installation remains unverified and requires the gates in `VERIFICATION.md`.
 
 ## Verify
 
@@ -56,7 +66,7 @@ python3 scripts/test_render_checkpoint.py
 From the repository root, also run:
 
 ```bash
-python3 skills/productivity/milestone-summaries/scripts/validate_package.py --repo-root .
+python3 skills/productivity/checkpoints/scripts/validate_package.py --repo-root .
 ```
 
 ## Safety boundaries
