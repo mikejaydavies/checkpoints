@@ -48,6 +48,7 @@ SYNTHETIC_STATIC_VERIFICATION = (
     "`evidence/final-evidence-index-b5.json`.\n"
 )
 USES_NEW_CLI = hasattr(render_checkpoint, "ste_rule_check")
+SUPPORTS_STE_OPT_IN = hasattr(render_checkpoint, "STE_OPT_IN")
 
 
 class ListParser(HTMLParser):
@@ -129,6 +130,7 @@ class RendererTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def make_args(self, **overrides):
+        request_ste = overrides.pop("request_ste", True)
         legacy_next = overrides.pop("next", None)
         next_steps_override = overrides.pop("next_steps", None)
         user_inputs_override = overrides.pop("user_inputs", None)
@@ -177,6 +179,8 @@ class RendererTests(unittest.TestCase):
                 args.extend(["--user-input", str(target), str(kind), str(text)])
         else:
             args.extend(["--next", legacy_next or "Next work."])
+        if SUPPORTS_STE_OPT_IN and request_ste:
+            args.append("--request-ste")
         return args
 
     def run_renderer(self, args=None, script=RENDERER):
@@ -218,7 +222,7 @@ class RendererTests(unittest.TestCase):
         sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
         readback = json.loads(readback_path.read_text(encoding="utf-8"))
         self.assertEqual(payload["percentage"], 20)
-        self.assertEqual(sidecar["skill_version"], "0.2.0")
+        self.assertEqual(sidecar["skill_version"], "0.3.0")
         self.assertEqual(sidecar["evidence_path"], str(self.evidence.resolve()))
         self.assertEqual(sidecar["ste_profile"]["profile_id"], "ASD-STE100-ISSUE9-LOCAL-V1")
         self.assertEqual(sidecar["ste_profile"]["dictionary_status"], "not_assessed")

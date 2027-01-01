@@ -1,6 +1,8 @@
 # STE-aligned report contract
 
-This reference records the local style profile that the checkpoints package applies to dynamic report prose and visible labels. The profile aligns selected rules from ASD-STE100 Issue 9 and does not claim full STE compliance, STE certification, ASD approval or dictionary compliance. The claim label is STE-aligned only.
+Load this reference and pass `--request-ste` only when Michael explicitly requests STE for an artefact. Ordinary checkpoint messages and requested status cards do not inherit STE gates. Formal technical and procedural documents follow `technical-writing`.
+
+The profile aligns selected rules from ASD-STE100 Issue 9. No certification is claimed. Use the label STE-aligned only for an artefact that explicitly requested it.
 
 ## Provenance
 
@@ -12,7 +14,7 @@ This reference records the local style profile that the checkpoints package appl
 - certification_status: not_claimed
 - manual_review_status: required
 
-The renderer stores this provenance in the sidecar under `ste_profile` with the fields `profile_id`, `source_url`, `source_sha256`, `dictionary_status`, `certification_status` and `manual_review_status`.
+Without `--request-ste`, the sidecar stores `ste_profile` and `ste_checks` as `{"status": "not_requested"}`. With the flag, the renderer stores this provenance in `ste_profile` with the fields `profile_id`, `source_url`, `source_sha256`, `dictionary_status`, `certification_status` and `manual_review_status`.
 
 ## Local directives
 
@@ -20,13 +22,13 @@ Michael's UK English directive is recorded under rule 1.14 as an official local 
 
 House rules sit beside the selected Issue 9 rules:
 
-- No em dash characters (U+2014) in dynamic prose, visible labels or package source.
-- No semicolons in dynamic prose or visible labels (rule 8.1).
+- No em dash characters (U+2014) in dynamic prose, visible labels or package source, with or without STE.
+- When STE is explicitly requested, no semicolons in dynamic prose or visible labels (rule 8.1).
 - Dynamic prose remains below 150 words, checked by a separate house counter that is not the STE sentence counter.
 
 ## Selected rules and automated checks
 
-The renderer implements three separate functions: `ste_word_count`, `ste_sentence_count` and `ste_rule_check`. `ste_rule_check` accepts `descriptive` or `procedural` mode and returns objects with `rule` and `message` fields. Errors name the rule and the field.
+When `--request-ste` is present, the renderer implements three separate functions: `ste_word_count`, `ste_sentence_count` and `ste_rule_check`. `ste_rule_check` accepts `descriptive` or `procedural` mode and returns objects with `rule` and `message` fields. Errors name the rule and the field.
 
 Automated checks cover:
 
@@ -39,7 +41,7 @@ Automated checks cover:
 - Rules 8.4, 8.5, 8.6 and 8.7: the STE word counter treats a list colon as a sentence boundary, parenthesised text as one word, numbers with units as one word including minutes, hours, days and degrees, abbreviations, alphanumeric identifiers, double, single and curly quotations, labels and proper nouns as one word, and hyphenated words as one word. Sentence boundary masking preserves the original text for word counting, so decimals and abbreviations keep the same count in direct and rule-check paths.
 - URL handling: contains_machine_local_path ignores HTTP and HTTPS URL spans so an official source URL renders as escaped prose, while file URLs, absolute POSIX paths, Windows drive paths, UNC paths and home-directory paths stay rejected.
 
-The field identifiers stored in the sidecar under `ste_checks` are `Task title`, `Completed`, `Verified`, `Blockers`, `Estimate`, `next_steps` and `user_input`. Each entry stores the mode, the sentence word counts and any violations. `Task title`, `Completed`, `Verified`, `Blockers`, `Estimate` and the next-step summaries use descriptive mode. User-input text uses procedural mode, and `user_input` also stores `generated_requests` with the same instruction, `target_checkpoint`, `kind`, `sentence_word_counts` and `violations`. Generated requests are checked in procedural mode.
+When STE is requested, the field identifiers stored in the sidecar under `ste_checks` are `Task title`, `Completed`, `Verified`, `Blockers`, `Estimate`, `next_steps` and `user_input`. Each entry stores the mode, the sentence word counts and any violations. `Task title`, `Completed`, `Verified`, `Blockers`, `Estimate` and the next-step summaries use descriptive mode. User-input text uses procedural mode, and `user_input` also stores `generated_requests` with the same instruction, `target_checkpoint`, `kind`, `sentence_word_counts` and `violations`. Generated requests are checked in procedural mode.
 
 ## Manual checklist
 

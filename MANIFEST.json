@@ -1,23 +1,23 @@
 {
   "manifest_version": 1,
   "package": "checkpoints",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
-  "generated_at": "2027-01-01T18:30:50.197833+00:00",
+  "generated_at": "2027-01-01T20:07:15.168341+00:00",
   "coverage": "Every file under the package root except MANIFEST.json, generated caches and distribution archives. Review and handoff files live outside the package root.",
-  "file_count": 23,
+  "file_count": 25,
   "files": {
     "LICENSE": {
       "bytes": 1071,
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
     "README.md": {
-      "bytes": 5958,
-      "sha256": "c5421739dca710ea84946913ea7407ab7543aee3dd6571c1c74fe787f57e5019"
+      "bytes": 4445,
+      "sha256": "b57d45ff9b2fe9ff3ef68a21ed44e861668c6aed1920a910b954b1f84facd777"
     },
     "VERIFICATION.md": {
-      "bytes": 11694,
-      "sha256": "ce484fa85db6c9a6d5d8b155e471268999a8f2d829234d4b6997ca8ff5295ce3"
+      "bytes": 3647,
+      "sha256": "926c7e965543ecc12aaff64294d98769fea806337b651af71c11e028acfb957a"
     },
     "media/README.md": {
       "bytes": 4294,
@@ -64,36 +64,44 @@
       "sha256": "6d7d371c620d32ec8a3ccaa0367a6d8db3e256b8d7030c72ad1fad482f5c291d"
     },
     "skills/productivity/checkpoints/SKILL.md": {
-      "bytes": 16242,
-      "sha256": "72df41fc654ef9c12ec88aa0d656aa958637c100bfae3dab025c861410ed55ca"
+      "bytes": 12094,
+      "sha256": "064f0fa0f4a6637c7889963d72aa71c879d6c06a7130df5231492467ce1723ab"
     },
     "skills/productivity/checkpoints/evals/evals.json": {
-      "bytes": 8146,
-      "sha256": "74eee1b05c664c124adf1781c5d73e512203e8e762fb41079f9ee764758777fc"
+      "bytes": 8852,
+      "sha256": "013650fdc5104575809df1de50fa76f73f3fbf080318617d7a0abc79532036bf"
     },
     "skills/productivity/checkpoints/references/install.md": {
-      "bytes": 3883,
-      "sha256": "7b405275028612647b4856174e861c7cd1ebdf8b1057fc00413d825ee998de3a"
+      "bytes": 3611,
+      "sha256": "fddd2fe4ab8d626533d9cdc4c2af4e4c4b756ebb0ee386f4a1689dc9272623c6"
     },
     "skills/productivity/checkpoints/references/license.md": {
       "bytes": 1071,
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
     "skills/productivity/checkpoints/references/ste.md": {
-      "bytes": 6432,
-      "sha256": "86e120e7a0b45275b95bfd528890e9567a14bdc3d252783ef35444057a78ed89"
+      "bytes": 6750,
+      "sha256": "0770ae491a81a3c6750ec725f696014c66a7c10aef5b408c9b4cf85539ef5332"
+    },
+    "skills/productivity/checkpoints/scripts/checkpoint_text.py": {
+      "bytes": 14979,
+      "sha256": "b309df7b3d9090e0b6f1ac9ad8da7a13f8bb8797571cdb97c184214ccb9f4cbd"
     },
     "skills/productivity/checkpoints/scripts/render_checkpoint.py": {
-      "bytes": 41869,
-      "sha256": "b3237e11ff4786755a083612b204f91027079fec9083c3d98f772b9d9c57828b"
+      "bytes": 43309,
+      "sha256": "519a99e816ee8d31638e8e7d64ea72b05b05722d9dc17758aadbc0f4a046ea39"
+    },
+    "skills/productivity/checkpoints/scripts/test_checkpoint_text.py": {
+      "bytes": 8829,
+      "sha256": "455c4f7c9642756b37461133649aa55806828aa8b2253dc081d4a643faea40ed"
     },
     "skills/productivity/checkpoints/scripts/test_render_checkpoint.py": {
-      "bytes": 81676,
-      "sha256": "8afdbbdc73f5b9f2e7a700a30c2917cd26a816153c3a11e3d8141e19398e0eba"
+      "bytes": 81885,
+      "sha256": "d6e0c234ac6dbb7198adda76127c678d2bf25916fd417abaee51ddb166728f81"
     },
     "skills/productivity/checkpoints/scripts/validate_package.py": {
-      "bytes": 16866,
-      "sha256": "356c1f8f5fd707904d748c62b1034c84767bcd4c34f0ef2d0fa2b6ac1ed8c464"
+      "bytes": 19092,
+      "sha256": "e9e53ba33270ca177869271f1c8119198e131297bbbcecbefe83fa739529b7f9"
     },
     "skills/productivity/checkpoints/templates/summary.html": {
       "bytes": 2708,
@@ -102,18 +110,19 @@
   },
   "verification": {
     "technical_status": "recorded_externally",
-    "independent_review": "recorded_externally",
-    "independent_review_scope": "Exact checkpoints package, install-path and media candidate manifest and tree; fresh verdict required in the release PR",
+    "independent_review": "pending",
+    "independent_review_scope": "Fresh review required for the text-first 0.3.0 manifest and tree",
     "human_acceptance": "pending",
     "public_github_install": "unverified",
-    "browser_evidence": "blood-3 local Chromium evidence recorded externally",
+    "browser_evidence": "Historical 0.2.0 Blood-3 evidence only",
     "fresh_browser_clearance": false,
-    "media_evidence": "Blood-3 media and rename-preservation evidence recorded externally",
-    "evidence_root": "evidence/checkpoints-rename",
-    "local_summary_path": "evidence/checkpoints-rename/local-summary.json",
-    "local_summary_sha256": "1f9ee3567ca6b1ba19448ea3f07532f134d6b4887206f6a0298591f52dcb163b",
-    "final_checks_path": "evidence/checkpoints-rename/final-checks.json",
-    "final_checks_sha256": "49434bc1487c3d2c407e90f94dd2e153ec41ad334298b79f40f5960a03378432",
-    "historical_evidence": "B5 pointers in VERIFICATION.md are historical and do not cover this rename"
+    "media_evidence": "Historical 0.2.0 media preserved byte-for-byte",
+    "channel_acceptance": "Static fixtures and isolated mechanisms recorded externally; real-chat compliance pending",
+    "evidence_root": "evidence/text-first",
+    "local_summary_path": "evidence/text-first/local-summary.json",
+    "local_summary_sha256": "6586acf1beb23baa4e01f73b2f33b40d5a24008a1f944b5a5fe426ee9f0dcc86",
+    "final_checks_path": "evidence/text-first/final-checks.json",
+    "final_checks_sha256": "9852a1cfc39509f326309be65b654f82c0fc0f6db49ff5ed1353c1ef66d2adde",
+    "historical_evidence": "B5 and 0.2.0 pointers in VERIFICATION.md are historical and do not cover this candidate"
   }
 }

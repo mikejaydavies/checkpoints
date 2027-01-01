@@ -15,7 +15,8 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = SKILL_ROOT / "templates" / "summary.html"
-SKILL_VERSION = "0.2.0"
+SKILL_VERSION = "0.3.0"
+STE_OPT_IN = True
 ALLOWED_EVIDENCE = ("static", "synthetic", "mechanism", "real", "acceptance")
 ALLOWED_DELIVERY = ("emitted_unverified", "visibility_confirmed")
 SAFE_COMPONENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -404,6 +405,20 @@ def validate_text(value, label, max_chars=2000):
         raise ValueError(f"{label} contains a placeholder marker")
 
 
+def validate_house_prose(texts):
+    for label, text in texts:
+        if EM_DASH in text:
+            raise ValueError(
+                f"{label} contains an em dash (U+2014), which house style rejects"
+            )
+
+
+def validate_house_labels(template_text):
+    labels = LABEL_PATTERN.findall(template_text)
+    labels.extend(STRONG_LABEL_PATTERN.findall(template_text))
+    validate_house_prose(("visible label", label) for label in labels)
+
+
 def count_words(text):
     return len(WORD_PATTERN.findall(text))
 
@@ -785,6 +800,7 @@ def parse_args():
     parser.add_argument("--evidence-path", required=True)
     parser.add_argument("--evidence-class", required=True, choices=ALLOWED_EVIDENCE)
     parser.add_argument("--delivery-status", default="emitted_unverified", choices=ALLOWED_DELIVERY)
+    parser.add_argument("--request-ste", action="store_true")
     return parser.parse_args()
 
 
@@ -833,25 +849,37 @@ def main():
     next_summary_text = " ".join(entry["summary"] for entry in next_steps)
     user_text = " ".join(entry["text"] for entry in user_inputs)
     instruction_text = " ".join(entry["instruction"] for entry in user_inputs)
-    ste_checks = validate_ste_fields(
-        {
-            "Task title": ("descriptive", [args.task_title]),
-            "Completed": ("descriptive", [args.completed]),
-            "Verified": ("descriptive", [args.verified]),
-            "Blockers": ("descriptive", [args.blockers]),
-            "Estimate": ("descriptive", [args.estimate]),
-            "next_steps": (
-                "descriptive",
-                [entry["summary"] for entry in next_steps],
-            ),
-            "user_input": (
-                "procedural",
-                [entry["text"] for entry in user_inputs],
-            ),
-        },
-        user_inputs=user_inputs,
-    )
-    validate_visible_labels(TEMPLATE.read_text(encoding="utf-8"))
+    field_texts = {
+        "Task title": ("descriptive", [args.task_title]),
+        "Completed": ("descriptive", [args.completed]),
+        "Verified": ("descriptive", [args.verified]),
+        "Blockers": ("descriptive", [args.blockers]),
+        "Estimate": ("descriptive", [args.estimate]),
+        "next_steps": (
+            "descriptive",
+            [entry["summary"] for entry in next_steps],
+        ),
+        "user_input": (
+            "procedural",
+            [entry["text"] for entry in user_inputs],
+        ),
+    }
+    if args.request_ste:
+        ste_checks = validate_ste_fields(field_texts, user_inputs=user_inputs)
+        validate_visible_labels(TEMPLATE.read_text(encoding="utf-8"))
+    else:
+        house_texts = [
+            (field, text)
+            for field, (_, texts) in field_texts.items()
+            for text in texts
+        ]
+        house_texts.extend(
+            ("generated user instruction", entry["instruction"])
+            for entry in user_inputs
+        )
+        validate_house_prose(house_texts)
+        validate_house_labels(TEMPLATE.read_text(encoding="utf-8"))
+        ste_checks = {"status": "not_requested"}
 
     root, task_dir = resolve_task_dir(args.output_root, args.task_dir)
     evidence, evidence_hash = resolve_confined_file(root, args.evidence_path)
@@ -912,14 +940,18 @@ def main():
     if any(path.exists() or path.is_symlink() for path in (html_path, sidecar_path, readback_path)):
         raise FileExistsError(f"Checkpoint already exists: {stem}")
 
-    ste_profile = {
-        "profile_id": STE_PROFILE_ID,
-        "source_url": STE_SOURCE_URL,
-        "source_sha256": STE_SOURCE_SHA256,
-        "dictionary_status": "not_assessed",
-        "certification_status": "not_claimed",
-        "manual_review_status": "required",
-    }
+    ste_profile = (
+        {
+            "profile_id": STE_PROFILE_ID,
+            "source_url": STE_SOURCE_URL,
+            "source_sha256": STE_SOURCE_SHA256,
+            "dictionary_status": "not_assessed",
+            "certification_status": "not_claimed",
+            "manual_review_status": "required",
+        }
+        if args.request_ste
+        else {"status": "not_requested"}
+    )
     root_fd = open_root_directory(root)
     try:
         task_fd = create_task_directory(root_fd, root, args.task_dir)
@@ -985,6 +1017,31 @@ def main():
                 empty_states_ok = empty_states_ok and (
                     "No input is needed for the next stages." in html_readback
                 )
+            if args.request_ste:
+                ste_profile_valid = (
+                    sidecar_readback["ste_profile"] == ste_profile
+                    and ste_profile["dictionary_status"] == "not_assessed"
+                    and ste_profile["certification_status"] == "not_claimed"
+                    and ste_profile["manual_review_status"] == "required"
+                )
+                ste_checks_present = (
+                    set(sidecar_readback["ste_checks"]) == {
+                        "Task title", "Completed", "Verified", "Blockers",
+                        "Estimate", "next_steps", "user_input",
+                    }
+                    and all(
+                        value["violations"] == []
+                        for value in sidecar_readback["ste_checks"].values()
+                    )
+                    and "generated_requests" in sidecar_readback["ste_checks"]["user_input"]
+                    and all(
+                        item.get("violations") == []
+                        for item in sidecar_readback["ste_checks"]["user_input"]["generated_requests"]
+                    )
+                )
+            else:
+                ste_profile_valid = sidecar_readback["ste_profile"] == {"status": "not_requested"}
+                ste_checks_present = sidecar_readback["ste_checks"] == {"status": "not_requested"}
             checks = {
                 "placeholder_free": "{{" not in html_readback and "}}" not in html_readback,
                 "hash_match": sha256_bytes(html_readback.encode("utf-8")) == sidecar_readback["artefact_sha256"],
@@ -1016,27 +1073,8 @@ def main():
                 "user_input_dom_matches_sidecar": user_dom_ok,
                 "headings_once_with_aria_labels": headings_ok,
                 "empty_states_match": empty_states_ok,
-                "ste_profile_valid": (
-                    sidecar_readback["ste_profile"] == ste_profile
-                    and ste_profile["dictionary_status"] == "not_assessed"
-                    and ste_profile["certification_status"] == "not_claimed"
-                    and ste_profile["manual_review_status"] == "required"
-                ),
-                "ste_checks_present": (
-                    set(sidecar_readback["ste_checks"]) == {
-                        "Task title", "Completed", "Verified", "Blockers",
-                        "Estimate", "next_steps", "user_input",
-                    }
-                    and all(
-                        value["violations"] == []
-                        for value in sidecar_readback["ste_checks"].values()
-                    )
-                    and "generated_requests" in sidecar_readback["ste_checks"]["user_input"]
-                    and all(
-                        item.get("violations") == []
-                        for item in sidecar_readback["ste_checks"]["user_input"]["generated_requests"]
-                    )
-                ),
+                "ste_profile_valid": ste_profile_valid,
+                "ste_checks_present": ste_checks_present,
             }
             if not all(checks.values()):
                 raise RuntimeError(json.dumps(checks))

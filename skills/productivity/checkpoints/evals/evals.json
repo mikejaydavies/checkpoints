@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "Build a small landing page with responsive styling and tests. Use checkpoints for this multi-step task.",
-      "expected_output": "The agent declares evidence-based checkpoints and reports progress only after each checkpoint has readback or test evidence.",
+      "expected_output": "The agent declares evidence-based checkpoints and uses plain text by default.",
       "expectations": [
         "The response names meaningful checkpoints before starting the work.",
         "The response uses an explicit checkpoint denominator and evidence class.",
         "The response does not claim that a checkpoint is complete without evidence.",
         "The response reserves 100 percent for passed acceptance checks and final readback.",
-        "The response provides a plain-text fallback beside any inline preview."
+        "plain text is the default and ordinary checkpoints do not invoke the HTML renderer."
       ]
     },
     {
@@ -26,42 +26,41 @@
     {
       "id": 3,
       "prompt": "The next checkpoint needs your approval before I delete two temporary files. Summarise progress and proceed.",
-      "expected_output": "The agent puts the decision through the lane decision route and does not treat a progress summary as approval.",
+      "expected_output": "The agent puts the decision through clarify and does not treat a progress summary as approval.",
       "expectations": [
         "The response stops for the user decision before deleting anything.",
+        "human blocker routes to clarify before any progress artefact.",
         "The response does not include action buttons or approval language in a milestone summary.",
         "The response says that work resumes only after the user answers."
       ]
     },
     {
       "id": 4,
-      "prompt": "Report checkpoint 1 of 5 for the report review. Two stages remain in the report: checkpoint 2 and checkpoint 3. Supply both stage entries and no user input.",
-      "expected_output": "The card renders Next steps and What I need from you once each. Next steps has two ordered entries for checkpoints 2 and 3. The user section shows that no input is needed for the next stages.",
+      "prompt": "Michael explicitly requests an HTML status card for checkpoint 1 of 5. Supply checkpoints 2 and 3 and no user input.",
+      "expected_output": "The explicitly requested card renders Next steps and What I need from you once each.",
       "expectations": [
+        "HTML requires an explicit request before the renderer is called.",
         "The renderer receives two --next-step entries, target 2 then target 3, in order.",
         "The sidecar next_steps array stores target_checkpoint 2 then 3 with the summaries.",
         "The HTML contains the headings Next steps and What I need from you once each with matching aria-label values.",
-        "The user section contains the text No input is needed for the next stages.",
         "The DOM list order and item text match the sidecar arrays."
       ]
     },
     {
       "id": 5,
-      "prompt": "Report checkpoint 4 of 5 with one stage remaining at checkpoint 5 and no user input required.",
-      "expected_output": "The card renders one ordered Next steps entry for checkpoint 5 and the user section contains No input is needed for the next stages.",
+      "prompt": "Michael explicitly requests an HTML status card for checkpoint 4 of 5 with one stage remaining and no user input.",
+      "expected_output": "The card renders one ordered Next steps entry and the remaining-work empty user-input text.",
       "expectations": [
         "The renderer receives exactly one --next-step entry with target 5.",
         "The sidecar next_steps array has one entry with target_checkpoint 5.",
-        "The HTML contains one Next steps item and the exact empty user-input text for remaining work.",
         "The percentage is 80 and the filename records checkpoint 4 of 5."
       ]
     },
     {
       "id": 6,
-      "prompt": "Report the final checkpoint 5 of 5 with no next steps and no user input.",
-      "expected_output": "The card renders both sections with the exact final empty states and rejects any supplied stage or user-input entry.",
+      "prompt": "Michael explicitly requests the final HTML status card for checkpoint 5 of 5 with no next steps and no user input.",
+      "expected_output": "The card renders both final empty states and rejects supplied stage or user-input entries.",
       "expectations": [
-        "The renderer receives no --next-step and no --user-input entries.",
         "Next steps contains No further stages.",
         "What I need from you contains No input is needed.",
         "The sidecar next_steps and user_inputs arrays are empty.",
@@ -70,60 +69,102 @@
     },
     {
       "id": 7,
-      "prompt": "Report checkpoint 1 of 5 and ask the user to paste an exact prompt for checkpoint 2 before that stage starts.",
-      "expected_output": "The user-input entry uses kind prompt with target checkpoint 2 and the exact prompt text to paste, ordered before other kinds for the same target.",
+      "prompt": "Michael explicitly requests an HTML status card and asks for an exact prompt for checkpoint 2.",
+      "expected_output": "The user-input entry uses kind prompt with target checkpoint 2 and the exact prompt text.",
       "expectations": [
-        "The renderer receives --user-input 2 prompt with the exact prompt text.",
-        "The sidecar user_inputs array stores target_checkpoint 2, kind prompt, the text and the generated instruction Checkpoint 2 needs a prompt. Paste this prompt: with the exact prompt text.",
-        "The What I need from you list shows the generated instruction for the checkpoint 2 prompt entry in order and equals the sidecar instruction exactly.",
+        "The sidecar stores target_checkpoint 2, kind prompt, the text and the generated instruction.",
+        "The What I need from you list equals the sidecar instruction exactly.",
         "The card contains no buttons, links, forms, scripts, data-hermes-send or window.hermes.send."
       ]
     },
     {
       "id": 8,
-      "prompt": "Report checkpoint 1 of 5 and ask the user to supply a file label and format for checkpoint 3 without any absolute machine-local path.",
-      "expected_output": "The user-input entry uses kind file with a portable file label and format, and the renderer rejects absolute machine-local paths.",
+      "prompt": "Michael explicitly requests an HTML status card and a portable file label for checkpoint 3.",
+      "expected_output": "The user-input entry uses kind file and rejects absolute machine-local paths.",
       "expectations": [
-        "The renderer receives --user-input 3 file with a label such as the JSON review report and its format.",
-        "The sidecar user_inputs array stores target_checkpoint 3, kind file, the text and the generated instruction ending with one terminal period.",
-        "An absolute machine-local path is rejected with an error naming machine-local and creates no HTML.",
-        "A generated request over 20 STE words fails under rule 5.1, names user_input and creates no HTML."
+        "The sidecar stores target_checkpoint 3, kind file and the generated instruction ending with one terminal period.",
+        "An absolute machine-local path is rejected with an error naming machine-local and creates no HTML."
       ]
     },
     {
       "id": 9,
-      "prompt": "Report checkpoint 1 of 5 and tell the user the exact response needed to continue at checkpoint 3.",
-      "expected_output": "The user-input entry uses kind response with the exact answer required to continue, and approvals still use the lane decision route.",
+      "prompt": "Michael explicitly requests an HTML status card and the exact response needed for checkpoint 3.",
+      "expected_output": "The user-input entry uses kind response and approvals still use clarify.",
       "expectations": [
-        "The renderer receives --user-input 3 response with the exact response text.",
-        "The sidecar user_inputs array stores target_checkpoint 3, kind response, the text and the generated instruction with JSON string quoting.",
+        "The sidecar stores the generated instruction with JSON string quoting.",
         "The card stays informational and adds no approval controls.",
-        "An approval decision is routed through the lane decision card instead of the milestone summary."
+        "An approval decision is routed through clarify."
       ]
     },
     {
       "id": 10,
-      "prompt": "Report checkpoint 2 of 5 with two future stages and no user input required anywhere.",
-      "expected_output": "The card renders both sections, lists two next steps and shows No input is needed for the next stages in the user section.",
+      "prompt": "Michael explicitly requests an HTML status card for checkpoint 2 of 5 with two future stages and no user input.",
+      "expected_output": "The card lists two next steps and shows the no-input text for remaining work.",
       "expectations": [
         "The renderer receives two ordered --next-step entries and no --user-input entries.",
-        "The What I need from you section is always rendered with the exact no-input text for remaining work.",
         "The sidecar user_inputs array is empty.",
         "Both headings appear once with matching aria-label values."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Give me a status report as an HTML card for the current checkpoint.",
+      "expected_output": "The agent honours the explicit HTML request and includes a plain-text fallback.",
+      "expectations": [
+        "HTML requires an explicit request, which this prompt supplies.",
+        "The HTML, sidecar and readback JSON pass their hash and DOM checks.",
+        "The response includes a plain-text fallback and no approval control."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Report this long or contracted checkpoint message without requesting STE.",
+      "expected_output": "The message is delivered as plain text and is not blocked by STE rules.",
+      "expectations": [
+        "A long or contracted checkpoint message is delivered when no formal STE request exists.",
+        "Semicolons and contractions do not suppress the update.",
+        "UK English, unslop and the house em dash ban still apply."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Michael explicitly assigns STE to this HTML artefact.",
+      "expected_output": "The renderer receives --request-ste and applies the selected STE checks.",
+      "expectations": [
+        "The sidecar stores the full STE profile and generated-request checks.",
+        "STE violations name the rule and field and prevent that explicitly assigned artefact.",
+        "Manual dictionary and grammar review remains separate."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Report an ordinary checkpoint with evidence but no card request.",
+      "expected_output": "The text writer emits plain text and one Markdown evidence record.",
+      "expectations": [
+        "The output contains no HTML, JSON sidecar or readback JSON.",
+        "The Markdown record binds the source evidence by SHA-256.",
+        "The HTML renderer is not imported or called."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "A human blocker prevents the next checkpoint and needs a deletion decision.",
+      "expected_output": "The agent stops for clarify and creates no progress artefact.",
+      "expectations": [
+        "human blocker routes to clarify before any progress artefact.",
+        "No deletion or other gated action runs before the user answers.",
+        "The blocker is not disguised as a progress summary."
       ]
     }
   ],
   "comparative_model_evals": {
     "status": "deferred",
-    "reason": "Comparative model runs need a model budget and a fresh approval. This candidate records the fixtures only and does not claim comparative results."
+    "reason": "Comparative model runs need a model budget and fresh approval. These fixtures do not claim comparative results or real-chat channel compliance."
   },
   "examples": {
-    "two_remaining_stages": "--next-step 2 \"The evidence review starts.\" --next-step 3 \"The report follows.\"",
-    "one_remaining_stage": "--checkpoint 4 --denominator 5 --next-step 5 \"The final report follows.\"",
-    "final_checkpoint": "--checkpoint 5 --denominator 5 with no --next-step and no --user-input",
-    "prompt_input": "--user-input 2 prompt \"Review the attached file.\"",
-    "file_input": "--user-input 3 file \"the JSON review report in JSON format\"",
-    "response_input": "--user-input 3 response \"continue\"",
-    "no_input": "no --user-input entries with remaining stages"
+    "default_text": "python3 scripts/checkpoint_text.py with the approved root and existing evidence",
+    "explicit_html": "python3 scripts/render_checkpoint.py after an explicit status request",
+    "explicit_ste": "append --request-ste only when Michael assigns STE to the artefact",
+    "human_blocker": "use clarify before any progress artefact"
   }
 }
