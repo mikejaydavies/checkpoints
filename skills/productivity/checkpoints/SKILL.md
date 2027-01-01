@@ -1,5 +1,5 @@
 ---
-name: milestone-summaries
+name: checkpoints
 description: Report evidence-based checkpoints during multi-step work.
 version: 0.2.0
 author: "Michael Davies, Hermes Agent"
@@ -11,7 +11,7 @@ metadata:
     category: productivity
 ---
 
-# Milestone summaries
+# Checkpoints
 
 Give short progress reports at evidence-based checkpoints during approved interactive work. The bundled renderer creates a static HTML card, a JSON sidecar and a readback record. It does not approve actions, send messages or change routines. Version 0.2.0 adds an STE-aligned report contract, structured sections for future stages and required user input, clear generated user instructions and generated-request checks.
 

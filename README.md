@@ -1,4 +1,4 @@
-# Milestone summaries
+# Checkpoints
 
 A portable Hermes skill for evidence-based progress cards during interactive multi-step work. It bundles a standard-library Python renderer, a static HTML template with standalone CSS fallbacks, tests and installation notes for POSIX shells and Windows PowerShell. It needs no plugin, account, credential or network service.
 
@@ -11,7 +11,7 @@ Version 0.2.0 adds an STE-aligned report contract under local profile `ASD-STE10
 ## Package layout
 
 ```text
-skills/productivity/milestone-summaries/
+skills/productivity/checkpoints/
 ├── SKILL.md
 ├── evals/evals.json
 ├── references/
@@ -46,10 +46,10 @@ The card always renders `Next steps` and `What I need from you` once each with m
 
 ## Install
 
-See `skills/productivity/milestone-summaries/references/install.md` for local POSIX and Windows PowerShell install shapes, plus the public GitHub shape. A public install uses this form after the repository exists:
+See `skills/productivity/checkpoints/references/install.md` for local POSIX and Windows PowerShell install shapes, plus the public GitHub shape. A public install uses this form after the repository exists:
 
 ```bash
-hermes skills install mikejaydavies/checkpoints/skills/productivity/milestone-summaries
+hermes skills install mikejaydavies/checkpoints/skills/productivity/checkpoints
 ```
 
 The repository is public at `https://github.com/mikejaydavies/checkpoints`. Public hub installation remains unverified and requires the gates in `VERIFICATION.md`.
@@ -66,7 +66,7 @@ python3 scripts/test_render_checkpoint.py
 From the repository root, also run:
 
 ```bash
-python3 skills/productivity/milestone-summaries/scripts/validate_package.py --repo-root .
+python3 skills/productivity/checkpoints/scripts/validate_package.py --repo-root .
 ```
 
 ## Safety boundaries

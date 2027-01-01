@@ -1,6 +1,6 @@
 # Preview images
 
-These examples show version 0.2.0 of the milestone summaries skill. They use synthetic card data, the actual renderer and illustrative layouts with injected themes. Host themes and fonts vary. They are not evidence of real host acceptance.
+These examples show version 0.2.0 of the checkpoints skill. They use synthetic card data, the actual renderer and illustrative layouts with injected themes. Host themes and fonts vary. They are not evidence of real host acceptance.
 
 The visual styling aligns with public release imagery from Anomaly staff's Blood, Bleed, Bloodshot and Hex products. The palette and typography are illustrative and do not change the checkpoint copy, data, renderer or template.
 

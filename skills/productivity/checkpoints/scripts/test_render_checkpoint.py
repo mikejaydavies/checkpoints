@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic tests for the portable milestone skill."""
+"""Synthetic tests for the portable checkpoints skill."""
 
 import hashlib
 import io
@@ -20,7 +20,7 @@ from unittest import mock
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_SKILL_ROOT = SCRIPT_DIR.parent
 SKILL_ROOT = Path(
-    os.environ.get("MILESTONE_SKILL_ROOT", str(DEFAULT_SKILL_ROOT))
+    os.environ.get("CHECKPOINTS_SKILL_ROOT", str(DEFAULT_SKILL_ROOT))
 ).resolve()
 SKILL_SCRIPTS = SKILL_ROOT / "scripts"
 for entry in (str(SKILL_SCRIPTS), str(SCRIPT_DIR)):
@@ -1424,7 +1424,7 @@ class ValidatorTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def copy_skill(self):
-        destination = self.base / "repo" / "skills" / "productivity" / "milestone-summaries"
+        destination = self.base / "repo" / "skills" / "productivity" / "checkpoints"
         shutil.copytree(
             SKILL_ROOT,
             destination,
@@ -1438,7 +1438,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(repository.name, "repo")
         (repository / "LICENSE").write_bytes((skill / "references" / "license.md").read_bytes())
         (repository / "README.md").write_text(
-            "# Milestone summaries\n\n## Install\n\n## Verify\n\n"
+            "# Checkpoints\n\n## Install\n\n## Verify\n\n"
             "## Safety boundaries\n\n## Licence\n",
             encoding="utf-8",
         )
@@ -1455,7 +1455,7 @@ class ValidatorTests(unittest.TestCase):
         shutil.rmtree(self.base / "repo", ignore_errors=True)
         repository, skill = self.make_repo()
         (repository / "README.md").write_text(
-            "# Milestone summaries\n\n## Install\n\nPOSIX and Windows notes.\n\n"
+            "# Checkpoints\n\n## Install\n\nPOSIX and Windows notes.\n\n"
             "## Verify\n\nRun the validator.\n\n"
             "## Safety boundaries\n\nRead only.\n\n## Licence\n\nMIT.\n",
             encoding="utf-8",

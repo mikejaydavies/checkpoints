@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the portable milestone skill without network access."""
+"""Validate the portable checkpoints skill without network access."""
 
 import argparse
 import json
@@ -187,7 +187,7 @@ def validate(skill_root, repo_root=None):
         record("frontmatter_parse", False, error)
 
     description = frontmatter.get("description", "")
-    record("skill_name", frontmatter.get("name") == "milestone-summaries", frontmatter.get("name"))
+    record("skill_name", frontmatter.get("name") == "checkpoints", frontmatter.get("name"))
     record(
         "description",
         0 < len(description) <= 60 and description.endswith("."),
@@ -305,7 +305,7 @@ def validate(skill_root, repo_root=None):
         ids = [entry.get("id") for entry in entries]
         record(
             "eval_schema",
-            evals.get("skill_name") == "milestone-summaries"
+            evals.get("skill_name") == "checkpoints"
             and 2 <= len(entries) <= 20
             and len(ids) == len(set(ids))
             and all(
