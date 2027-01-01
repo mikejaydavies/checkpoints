@@ -128,24 +128,34 @@ The B5 `MANIFEST.json` bound the exact 12-file package path set and hashes plus 
 
 ## Media release candidate addendum
 
-Candidate: `milestone-summaries` 0.2.0 with rebuilt media. Licence: MIT.
+Candidate: `milestone-summaries` 0.2.0 with Anomaly/Blood-styled media. Licence: MIT.
 
 ### Acceptance states
 
 | Acceptance state | Status | Basis |
 | --- | --- | --- |
-| Technical checks | Recorded externally | The B5 evidence pointers above remain unchanged. Release-candidate commands and readbacks are indexed in the release PR |
-| Independent review | Bound to each candidate | The B5 code verdict does not cover new media or documentation. The release PR records the verdict for the exact new manifest |
+| Technical checks | Recorded externally | The B5 code evidence pointers above remain unchanged. Blood-3 media composition, Chromium and contact-sheet readbacks are indexed in the release PR |
+| Independent review | Bound to each candidate | Earlier B5 and media verdicts do not cover this candidate. A fresh verdict must name the exact new manifest and tree in the release PR |
 | Human acceptance | Pending | Visibility, accuracy, usefulness and noise still need the user's own verdict in real use |
 | Public GitHub install | Unverified | The repository exists, but no public hub installation is claimed |
 
 ### Media inventory
 
-The candidate adds ten PNG files under `media/` and `media/README.md`. The release manifest covers those files and the corrected documentation. The media guide lists every image hash, the carousel order and the evidence limits.
+The candidate restyles ten PNG files under `media/` and updates `media/README.md`. The release manifest covers those files and the corrected documentation. The media guide lists every image hash, the carousel order and the evidence limits.
+
+### Current media evidence
+
+- `compose-verification-blood-3.json`, SHA-256 `3430f68bbd5e0a7b90b6d08bb56b5f3ab7619610fccd0e045fd21967a808edc2`, records eight compositions with visible copy, renderer and template unchanged.
+- `verify-media-report-blood-3.json`, SHA-256 `d9f1c3f80b754fc34531ceae703d97ab2ec55a063c0052ce97de2cb01fc8521f`, records eight passing Chromium checks.
+- `spacing-after.json`, SHA-256 `fbfc39588f58ef5703517e3b55e8abfa3df5d3c221de423366498fc3035985b1`, records the 10px footer gap and unchanged disclosure position.
+- `contact-sheets-self-test.json`, SHA-256 `a2d4259eca0283082e389f5ecba27f5fccde03ad62e2ee7a459e24c59ad51097`, records one positive and two negative fixtures.
+- `contact-sheets.json`, SHA-256 `0b54d156e3fe31cf2d8c4dc312255d6c305d4cd571903670cf8ec2d0c76363a2`, records both contact-sheet readbacks.
+
+These are local evidence entry points, not independent clearance.
 
 ### Repository status
 
-The public repository is `https://github.com/mikejaydavies/checkpoints`. Earlier statements that no repository had been created are superseded by this addendum. A branch, merge, tag and GitHub release remain separate decisions. No tag or release is created by this document.
+The public repository is `https://github.com/mikejaydavies/checkpoints`. A branch, push, pull request, merge, tag and GitHub release remain separate decisions. No tag or release is created by this document.
 
 ### Additional evidence limits
 
