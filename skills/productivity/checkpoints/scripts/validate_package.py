@@ -352,6 +352,14 @@ def validate(skill_root, repo_root=None):
         "The default text writer must not import or invoke the HTML renderer",
     )
     record(
+        "text_renderer_escapes_active_content",
+        "def escape_output_text(" in text_renderer
+        and "html.escape" in text_renderer
+        and 'replace("[",' in text_renderer
+        and 'replace("`",' in text_renderer,
+        "Text output must escape raw HTML, Markdown links and backticks",
+    )
+    record(
         "text_renderer_no_network",
         not any(token in text_renderer for token in ("import requests", "import socket", "import urllib", "from urllib", "import http.client")),
     )

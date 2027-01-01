@@ -72,7 +72,7 @@ For ordinary multi-step work, ask for plain-text checkpoints:
 Use checkpoints for this multi-step task. Put evidence in the approved task directory and use plain text unless I ask for a status card.
 ```
 
-The default writer is `scripts/checkpoint_text.py`. It prints plain text and writes one Markdown evidence record. It does not call the HTML renderer.
+The default writer is `scripts/checkpoint_text.py`. It prints plain text and writes one Markdown evidence record. It does not call the HTML renderer. Raw HTML, Markdown links and backticks are escaped in both output forms.
 
 When a status card is explicitly requested, use `scripts/render_checkpoint.py` and include a plain-text fallback. Add `--request-ste` only when STE is explicitly assigned to that artefact. Human blockers use the clarify card before any progress artefact.
 

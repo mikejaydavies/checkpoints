@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -10,7 +11,7 @@ import unicodedata
 from fractions import Fraction
 from pathlib import Path
 
-SKILL_VERSION = "0.3.0"
+SKILL_VERSION = "0.3.1"
 ALLOWED_EVIDENCE = ("static", "synthetic", "mechanism", "real")
 SAFE_COMPONENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 MAX_WORDS = 150
@@ -46,6 +47,12 @@ MACHINE_LOCAL_PATTERNS = (
 
 def sha256_bytes(content):
     return hashlib.sha256(content).hexdigest()
+
+
+def escape_output_text(value):
+    text = str(value).replace("\\", "\\\\")
+    text = html.escape(text, quote=False)
+    return text.replace("[", "\\[").replace("]", "\\]").replace("`", "\\`")
 
 
 def validate_component(value, label):
@@ -243,15 +250,16 @@ def write_new_file(directory_fd, directory_path, name, content):
 
 
 def build_report(args, percent, next_steps, user_inputs):
+    safe = escape_output_text
     lines = [
-        f"Checkpoint {args.checkpoint}/{args.denominator}: {args.task_title}",
-        f"Completed: {args.completed}",
-        f"Verified: {args.verified}",
+        f"Checkpoint {args.checkpoint}/{args.denominator}: {safe(args.task_title)}",
+        f"Completed: {safe(args.completed)}",
+        f"Verified: {safe(args.verified)}",
     ]
     if next_steps:
         lines.append("Next steps:")
         lines.extend(
-            f"- Checkpoint {entry['target_checkpoint']}: {entry['summary']}"
+            f"- Checkpoint {entry['target_checkpoint']}: {safe(entry['summary'])}"
             for entry in next_steps
         )
     elif args.checkpoint == args.denominator:
@@ -260,14 +268,14 @@ def build_report(args, percent, next_steps, user_inputs):
         lines.append("Next steps: No further stages declared.")
     if user_inputs:
         lines.append("What I need from you:")
-        lines.extend(f"- {entry['instruction']}" for entry in user_inputs)
+        lines.extend(f"- {safe(entry['instruction'])}" for entry in user_inputs)
     elif args.checkpoint == args.denominator:
         lines.append("What I need from you: No input is needed.")
     else:
         lines.append("What I need from you: No input is needed for the next stages.")
     lines.extend([
-        f"Blockers: {args.blockers}",
-        f"Estimate: {args.estimate}",
+        f"Blockers: {safe(args.blockers)}",
+        f"Estimate: {safe(args.estimate)}",
         f"Progress: {percent}% complete.",
     ])
     return "\n".join(lines)
@@ -275,8 +283,8 @@ def build_report(args, percent, next_steps, user_inputs):
 
 def build_markdown(args, report, evidence_hash):
     return (
-        f"# Checkpoint {args.checkpoint}/{args.denominator}: {args.task_title}\n\n"
-        f"- Lane: {args.lane}\n"
+        f"# Checkpoint {args.checkpoint}/{args.denominator}: {escape_output_text(args.task_title)}\n\n"
+        f"- Lane: {escape_output_text(args.lane)}\n"
         f"- Skill version: {SKILL_VERSION}\n"
         f"- Evidence class: {args.evidence_class}\n"
         f"- Evidence SHA-256: {evidence_hash}\n"

@@ -123,6 +123,18 @@ class TextChannelTests(TemporaryEvidence):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Don't stop the review;", result.stdout)
 
+    def test_active_markup_is_escaped_in_stdout_and_markdown(self):
+        payload = "<img src=x onerror=alert(1)> [click](javascript:alert(1)) `fence`"
+        result = self.run_text(self.text_args(task_title="<script>alert(1)</script>", completed=payload))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        record = next((self.root / "task").glob("*.md")).read_text(encoding="utf-8")
+        combined = result.stdout + record
+        for raw in ("<img src=x", "[click](javascript:alert(1))", "`fence`", "<script>alert(1)</script>"):
+            self.assertNotIn(raw, combined)
+        self.assertIn("&lt;img src=x", combined)
+        self.assertIn("\\[click\\]", combined)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", combined)
+
     def test_human_blocker_routes_to_clarify_without_artifact(self):
         result = self.run_text(self.text_args(blockers="Delete two temporary files."), human_blocker=True)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
@@ -205,6 +217,7 @@ class ChannelContractTests(TemporaryEvidence):
             "channel_html_explicit",
             "channel_blocker_clarify",
             "renderer_ste_opt_in",
+            "text_renderer_escapes_active_content",
         }
         self.assertTrue(required.issubset(checks), required - set(checks))
         self.assertTrue(all(checks[name] for name in required), {name: checks[name] for name in required})

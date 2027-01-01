@@ -15,7 +15,7 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = SKILL_ROOT / "templates" / "summary.html"
-SKILL_VERSION = "0.3.0"
+SKILL_VERSION = "0.3.1"
 STE_OPT_IN = True
 ALLOWED_EVIDENCE = ("static", "synthetic", "mechanism", "real", "acceptance")
 ALLOWED_DELIVERY = ("emitted_unverified", "visibility_confirmed")

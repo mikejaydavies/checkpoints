@@ -222,7 +222,7 @@ class RendererTests(unittest.TestCase):
         sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
         readback = json.loads(readback_path.read_text(encoding="utf-8"))
         self.assertEqual(payload["percentage"], 20)
-        self.assertEqual(sidecar["skill_version"], "0.3.0")
+        self.assertEqual(sidecar["skill_version"], "0.3.1")
         self.assertEqual(sidecar["evidence_path"], str(self.evidence.resolve()))
         self.assertEqual(sidecar["ste_profile"]["profile_id"], "ASD-STE100-ISSUE9-LOCAL-V1")
         self.assertEqual(sidecar["ste_profile"]["dictionary_status"], "not_assessed")

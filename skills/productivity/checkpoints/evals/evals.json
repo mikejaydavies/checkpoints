@@ -143,6 +143,7 @@
       "expectations": [
         "The output contains no HTML, JSON sidecar or readback JSON.",
         "The Markdown record binds the source evidence by SHA-256.",
+        "Raw HTML, Markdown links and backticks are escaped in stdout and Markdown.",
         "The HTML renderer is not imported or called."
       ]
     },

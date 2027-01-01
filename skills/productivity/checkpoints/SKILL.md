@@ -1,7 +1,7 @@
 ---
 name: checkpoints
 description: Report evidence-based checkpoints during multi-step work.
-version: 0.3.0
+version: 0.3.1
 author: "Michael Davies, Hermes Agent"
 license: MIT
 platforms: [linux, macos, windows]
@@ -15,7 +15,7 @@ metadata:
 
 Use plain-text checkpoints by default. Ordinary updates use `scripts/checkpoint_text.py`, which writes one Markdown evidence record and prints a short report. Do not invoke `scripts/render_checkpoint.py` for ordinary checkpoints. HTML is only for an explicit status request. Human decisions use the clarify route.
 
-Version 0.3.0 separates the delivery channel from the artefact format. STE is optional and never a delivery gate unless Michael explicitly assigns it to that artefact.
+Version 0.3.1 separates the delivery channel from the artefact format. STE is optional and never a delivery gate unless Michael explicitly assigns it to that artefact.
 
 ## When to Use
 
@@ -153,7 +153,7 @@ Do not pass the flag for ordinary checkpoint messages or requested status cards.
 - `emitted_unverified` means an artefact was emitted. It does not prove chat delivery or visibility.
 - Use `visibility_confirmed` only after Michael confirms what he saw. Record acceptance in a separate verdict record.
 - Summary cards must not contain buttons, scripts, external content, event handlers, `data-hermes-send`, `window.hermes.send` or approval language.
-- Dynamic text is escaped in HTML. Control and formatting characters, placeholder markers and absolute machine-local paths are rejected.
+- Dynamic text is escaped in HTML. Raw HTML, Markdown links and backticks are also escaped in plain-text and Markdown output. Control and formatting characters, placeholder markers and absolute machine-local paths are rejected.
 - Both writers confine output and evidence to the chosen root and refuse to overwrite an earlier checkpoint.
 - Absolute evidence paths stay out of visible HTML. Markdown evidence records stay inside the approved root.
 - The house em dash ban applies with or without STE. Semicolons, contractions and long sentences are allowed unless STE was explicitly requested.

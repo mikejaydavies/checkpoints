@@ -4,9 +4,9 @@ A portable Hermes skill for evidence-based progress during interactive multi-ste
 
 ## Status
 
-Candidate package version 0.3.0. The public repository is `mikejaydavies/checkpoints`. Installation, publication and production rollout require explicit approval from the repository owner. See `VERIFICATION.md` for the separate acceptance states.
+Candidate package version 0.3.1. The public repository is `mikejaydavies/checkpoints`. Installation, publication and production rollout require explicit approval from the repository owner. See `VERIFICATION.md` for the separate acceptance states.
 
-Version 0.3.0 makes the channel explicit:
+Version 0.3.1 makes the channel explicit:
 
 - Ordinary checkpoints use `scripts/checkpoint_text.py` and produce plain text plus one Markdown evidence record.
 - HTML is produced only when Michael explicitly requests a status report.
@@ -85,6 +85,7 @@ python3 skills/productivity/checkpoints/scripts/validate_package.py --repo-root 
 - Evidence paths must resolve to readable regular files inside that root, and symlinks are refused.
 - Output files use exclusive creation so earlier checkpoints are not overwritten.
 - Evidence files are hashed before writing and read again to confirm that they stayed unchanged.
+- Raw HTML, Markdown links and backticks are escaped in plain-text and Markdown output.
 - Cards contain no action controls, scripts or external content.
 - Absolute evidence paths and machine-local paths stay out of visible HTML.
 - The house em dash ban and 150 word cap apply with or without STE. Other STE rules apply only after `--request-ste`.

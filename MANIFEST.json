@@ -1,9 +1,9 @@
 {
   "manifest_version": 1,
   "package": "checkpoints",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "MIT",
-  "generated_at": "2027-01-01T20:07:15.168341+00:00",
+  "generated_at": "2027-01-01T23:42:42.303090+00:00",
   "coverage": "Every file under the package root except MANIFEST.json, generated caches and distribution archives. Review and handoff files live outside the package root.",
   "file_count": 25,
   "files": {
@@ -12,12 +12,12 @@
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
     "README.md": {
-      "bytes": 4445,
-      "sha256": "b57d45ff9b2fe9ff3ef68a21ed44e861668c6aed1920a910b954b1f84facd777"
+      "bytes": 4533,
+      "sha256": "3fbb506334020f9f6f07fd2ac81ea6e422e702f155e0c3e191c01228572cd994"
     },
     "VERIFICATION.md": {
-      "bytes": 3647,
-      "sha256": "926c7e965543ecc12aaff64294d98769fea806337b651af71c11e028acfb957a"
+      "bytes": 3741,
+      "sha256": "ce18270d861ab693952bb248b1a9818f8d4f54db22bc04020cd94bdb2ac597c2"
     },
     "media/README.md": {
       "bytes": 4294,
@@ -64,16 +64,16 @@
       "sha256": "6d7d371c620d32ec8a3ccaa0367a6d8db3e256b8d7030c72ad1fad482f5c291d"
     },
     "skills/productivity/checkpoints/SKILL.md": {
-      "bytes": 12094,
-      "sha256": "064f0fa0f4a6637c7889963d72aa71c879d6c06a7130df5231492467ce1723ab"
+      "bytes": 12185,
+      "sha256": "7c2e36ee94641fc8c37f9b7581baf2412bf163f40e82bed0e0779203d62e35d0"
     },
     "skills/productivity/checkpoints/evals/evals.json": {
-      "bytes": 8852,
-      "sha256": "013650fdc5104575809df1de50fa76f73f3fbf080318617d7a0abc79532036bf"
+      "bytes": 8938,
+      "sha256": "6d784181f63fc8bef501baa02dc719251273320ded6daaf90c9ebbf19b4dd561"
     },
     "skills/productivity/checkpoints/references/install.md": {
-      "bytes": 3611,
-      "sha256": "fddd2fe4ab8d626533d9cdc4c2af4e4c4b756ebb0ee386f4a1689dc9272623c6"
+      "bytes": 3684,
+      "sha256": "11568d8a3c334b54604b269483c290a8079cccb588c1bed91946a6cb235d9b35"
     },
     "skills/productivity/checkpoints/references/license.md": {
       "bytes": 1071,
@@ -84,24 +84,24 @@
       "sha256": "0770ae491a81a3c6750ec725f696014c66a7c10aef5b408c9b4cf85539ef5332"
     },
     "skills/productivity/checkpoints/scripts/checkpoint_text.py": {
-      "bytes": 14979,
-      "sha256": "b309df7b3d9090e0b6f1ac9ad8da7a13f8bb8797571cdb97c184214ccb9f4cbd"
+      "bytes": 15298,
+      "sha256": "15c85aaacefd1e67e6508433bf078bb5568e29d04ea3ff60b1ccb8547b4265c4"
     },
     "skills/productivity/checkpoints/scripts/render_checkpoint.py": {
       "bytes": 43309,
-      "sha256": "519a99e816ee8d31638e8e7d64ea72b05b05722d9dc17758aadbc0f4a046ea39"
+      "sha256": "2c3a055e61ed5929e034bf2175a9e8331f2f87838a3e97d994c5da2b360df353"
     },
     "skills/productivity/checkpoints/scripts/test_checkpoint_text.py": {
-      "bytes": 8829,
-      "sha256": "455c4f7c9642756b37461133649aa55806828aa8b2253dc081d4a643faea40ed"
+      "bytes": 9667,
+      "sha256": "89676d16f551b80ff645c2d47db3a5cb39e5e41e85d10405bef391e25c191a3d"
     },
     "skills/productivity/checkpoints/scripts/test_render_checkpoint.py": {
       "bytes": 81885,
-      "sha256": "d6e0c234ac6dbb7198adda76127c678d2bf25916fd417abaee51ddb166728f81"
+      "sha256": "3995246dae428f5b9c1d40038ccad1467454c7453f54ad4a6436c1f10d6187b9"
     },
     "skills/productivity/checkpoints/scripts/validate_package.py": {
-      "bytes": 19092,
-      "sha256": "e9e53ba33270ca177869271f1c8119198e131297bbbcecbefe83fa739529b7f9"
+      "bytes": 19415,
+      "sha256": "d711435c9e5e7da362e84f7713e70473220e27faf1d754b443c950da9c7ffb78"
     },
     "skills/productivity/checkpoints/templates/summary.html": {
       "bytes": 2708,
@@ -111,18 +111,18 @@
   "verification": {
     "technical_status": "recorded_externally",
     "independent_review": "pending",
-    "independent_review_scope": "Fresh review required for the text-first 0.3.0 manifest and tree",
+    "independent_review_scope": "Fresh review required for the 0.3.1 active-markup fix manifest and tree",
     "human_acceptance": "pending",
     "public_github_install": "unverified",
     "browser_evidence": "Historical 0.2.0 Blood-3 evidence only",
     "fresh_browser_clearance": false,
     "media_evidence": "Historical 0.2.0 media preserved byte-for-byte",
-    "channel_acceptance": "Static fixtures and isolated mechanisms recorded externally; real-chat compliance pending",
-    "evidence_root": "evidence/text-first",
-    "local_summary_path": "evidence/text-first/local-summary.json",
-    "local_summary_sha256": "6586acf1beb23baa4e01f73b2f33b40d5a24008a1f944b5a5fe426ee9f0dcc86",
-    "final_checks_path": "evidence/text-first/final-checks.json",
-    "final_checks_sha256": "9852a1cfc39509f326309be65b654f82c0fc0f6db49ff5ed1353c1ef66d2adde",
-    "historical_evidence": "B5 and 0.2.0 pointers in VERIFICATION.md are historical and do not cover this candidate"
+    "channel_acceptance": "Text-first fixtures and active-markup regression recorded externally; real-chat compliance pending",
+    "evidence_root": "acceptance/task-2/evidence",
+    "local_summary_path": "acceptance/task-2/evidence/local-summary.json",
+    "local_summary_sha256": "759d91d5f914679aa20b2b31b0ff53c361441dce6c1fb6c8a2ef7940a84470a1",
+    "final_checks_path": "acceptance/task-2/evidence/final-checks.json",
+    "final_checks_sha256": "d14820604365cfc794cbf99f0857aabe3d8bf4ee4293298baccc6f644f470c3b",
+    "historical_evidence": "B5, 0.2.0 and 0.3.0 pointers in VERIFICATION.md are historical and do not cover this candidate"
   }
 }
