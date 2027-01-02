@@ -12,6 +12,7 @@ from render_checkpoint import (
     STE_SOURCE_SHA256,
     find_active_content,
 )
+from verify_manifest import verify_repository
 
 REQUIRED_FILES = (
     "SKILL.md",
@@ -481,6 +482,13 @@ def validate(skill_root, repo_root=None):
                     record(f"root_doc_json:{name}", True)
                 except json.JSONDecodeError as error:
                     record(f"root_doc_json:{name}", False, error)
+
+        manifest_problems = verify_repository(repository)
+        record(
+            "manifest_hashes",
+            not manifest_problems,
+            "; ".join(manifest_problems),
+        )
 
     return {
         "passed": all(check["passed"] for check in checks),
