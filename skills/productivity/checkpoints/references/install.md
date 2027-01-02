@@ -38,7 +38,7 @@ hermes skills install mikejaydavies/checkpoints/skills/productivity/checkpoints
 
 Public hub installation is unverified. Publication and live installation require separate approval.
 
-Hermes copies `SKILL.md` and the support files it references. Keep `templates/summary.html`, `scripts/render_checkpoint.py`, `references/license.md` and `references/ste.md` with the skill. The licence travels inside the skill so a hub install retains it. The STE-aligned style profile in `references/ste.md` records the local rule checks and the manual review limits.
+Keep `templates/summary.html`, `scripts/checkpoint_text.py`, `scripts/render_checkpoint.py`, both test files, `references/license.md` and `references/ste.md` with the skill. The licence travels inside the skill. The optional STE profile stays available for artefacts that explicitly request it.
 
 ## Verify the install
 
@@ -46,7 +46,8 @@ Run these commands from the installed skill directory. On Linux and macOS:
 
 ```bash
 python3 scripts/validate_package.py
-python3 scripts/test_render_checkpoint.py -v
+python3 scripts/test_render_checkpoint.py
+python3 scripts/test_checkpoint_text.py
 HERMES_HOME="$HOME/.hermes" hermes skills list --source local
 ```
 
@@ -54,22 +55,25 @@ On Windows:
 
 ```powershell
 python scripts\validate_package.py
-python scripts\test_render_checkpoint.py -v
+python scripts\test_render_checkpoint.py
+python scripts\test_checkpoint_text.py
 hermes skills list --source local
 ```
 
 Use the actual active `HERMES_HOME` in the last command when it differs. Start a new session before relying on the skill index or slash command. Set `CHECKPOINTS_SKILL_ROOT` to override the skill root when running the tests from another checkout.
 
-A repository-layout run reads `VERIFICATION.md` and runs all 83 tests with no skips. A skill-only install does not include that root document, so `test_b3_repository_guide_has_no_anticipatory_results` reports one explicit skip with the reason `repository guide is not installed with the skill folder`. The acceptance rule for that layout is 83 discovered tests, 82 passes and one named skip. `test_b3_static_guide_validator_synthetic_fixture` still exercises the validator with its clearly named synthetic fixture. Never replace the skip with a constant that claims to be the candidate guide.
+Repository and skill-only layouts report discovered, passed and skipped counts separately. A skill-only install does not include the root verification guide, so `test_b3_repository_guide_has_no_anticipatory_results` reports one explicit skip with the reason `repository guide is not installed with the skill folder`. Never replace that skip with a constant that claims to be the candidate guide.
 
 ## First use
 
-Ask for milestone updates explicitly:
+For ordinary multi-step work, ask for plain-text checkpoints:
 
 ```text
-Use checkpoints for this multi-step task. Put evidence in the approved task directory and give me a plain-text fallback with each card.
+Use checkpoints for this multi-step task. Put evidence in the approved task directory and use plain text unless I ask for a status card.
 ```
 
-For version 0.2.0, declare the next one or two checkpoints with `--next-step TARGET SUMMARY` and any user actions with `--user-input TARGET KIND TEXT`, where KIND is prompt, file or response. The card turns each user-input entry into a clear instruction sentence, checks every generated request under STE rule 5.1 and shows no extra stage or kind words in the What I need from you list. The STE-aligned profile in `references/ste.md` records rule 4.5, the GR-1 to GR-8 topics and the manual review limits.
+The default writer is `scripts/checkpoint_text.py`. It prints plain text and writes one Markdown evidence record. It does not call the HTML renderer. Raw HTML, Markdown links and backticks are escaped in both output forms.
+
+When a status card is explicitly requested, use `scripts/render_checkpoint.py` and include a plain-text fallback. Add `--request-ste` only when STE is explicitly assigned to that artefact. Human blockers use the clarify card before any progress artefact.
 
 Installation does not approve external messages, file writes outside the chosen evidence root, cron jobs or production changes.

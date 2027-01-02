@@ -19,6 +19,8 @@ REQUIRED_FILES = (
     "references/install.md",
     "references/license.md",
     "references/ste.md",
+    "scripts/checkpoint_text.py",
+    "scripts/test_checkpoint_text.py",
     "scripts/render_checkpoint.py",
     "scripts/test_render_checkpoint.py",
     "scripts/validate_package.py",
@@ -252,7 +254,13 @@ def validate(skill_root, repo_root=None):
     record("template_css_fallbacks", not missing_fallbacks, missing_fallbacks)
     record("template_no_external_urls", "http://" not in template.lower() and "https://" not in template.lower())
 
-    for relative in ("scripts/render_checkpoint.py", "scripts/test_render_checkpoint.py", "scripts/validate_package.py"):
+    for relative in (
+        "scripts/checkpoint_text.py",
+        "scripts/test_checkpoint_text.py",
+        "scripts/render_checkpoint.py",
+        "scripts/test_render_checkpoint.py",
+        "scripts/validate_package.py",
+    ):
         source = texts.get(relative, "")
         try:
             compile(source, relative, "exec")
@@ -297,6 +305,63 @@ def validate(skill_root, repo_root=None):
     record(
         "renderer_no_dynamic_execution",
         not any(token in renderer for token in ("eval(", "exec(", "base64", "runInThisContext")),
+    )
+
+    evals_text = texts.get("evals/evals.json", "")
+    text_renderer = texts.get("scripts/checkpoint_text.py", "")
+    record(
+        "channel_text_default",
+        "Use plain-text checkpoints by default" in skill_text
+        and "Do not invoke `scripts/render_checkpoint.py` for ordinary checkpoints" in skill_text
+        and "scripts/checkpoint_text.py" in skill_text,
+        "SKILL.md must make plain text the default and name the independent text writer",
+    )
+    record(
+        "channel_html_explicit",
+        "HTML checkpoints, only on explicit request" in skill_text,
+        "SKILL.md must limit HTML to an explicit status request",
+    )
+    record(
+        "channel_blocker_clarify",
+        "Use the clarify card" in skill_text and "human blocker routes to clarify" in evals_text,
+        "Human blockers must route through clarify before a progress artefact",
+    )
+    record(
+        "renderer_ste_opt_in",
+        'parser.add_argument("--request-ste"' in renderer
+        and "STE_OPT_IN = True" in renderer
+        and 'ste_checks = {"status": "not_requested"}' in renderer,
+        "STE must be opt-in with a not_requested default",
+    )
+    record(
+        "channel_eval_contract",
+        all(
+            marker in evals_text
+            for marker in (
+                "plain text is the default",
+                "HTML requires an explicit request",
+                "human blocker routes to clarify",
+                "long or contracted checkpoint message",
+            )
+        ),
+        "Evals must cover the default channel, explicit HTML, blockers and long messages",
+    )
+    record(
+        "text_renderer_independent",
+        "import render_checkpoint" not in text_renderer and "subprocess" not in text_renderer,
+        "The default text writer must not import or invoke the HTML renderer",
+    )
+    record(
+        "text_renderer_escapes_active_content",
+        "def escape_output_text(" in text_renderer
+        and "html.escape" in text_renderer
+        and 'replace("[",' in text_renderer
+        and 'replace("`",' in text_renderer,
+        "Text output must escape raw HTML, Markdown links and backticks",
+    )
+    record(
+        "text_renderer_no_network",
+        not any(token in text_renderer for token in ("import requests", "import socket", "import urllib", "from urllib", "import http.client")),
     )
 
     try:
