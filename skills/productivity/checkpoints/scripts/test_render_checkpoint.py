@@ -1436,6 +1436,26 @@ class ValidatorTests(unittest.TestCase):
         )
         return destination
 
+    def write_fixture_manifest(self, repository):
+        from verify_manifest import iter_package_files
+
+        files = {}
+        for relative in iter_package_files(repository):
+            data = (repository / relative).read_bytes()
+            files[relative] = {
+                "bytes": len(data),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            }
+        manifest = {
+            "manifest_version": 1,
+            "file_count": len(files),
+            "files": files,
+        }
+        (repository / "MANIFEST.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
     def make_repo(self):
         skill = self.copy_skill()
         repository = skill.parents[2]
@@ -1449,10 +1469,7 @@ class ValidatorTests(unittest.TestCase):
         (repository / "VERIFICATION.md").write_text(
             SYNTHETIC_STATIC_VERIFICATION, encoding="utf-8"
         )
-        (repository / "MANIFEST.json").write_text(
-            json.dumps({"manifest_version": 1, "files": {}}) + "\n",
-            encoding="utf-8",
-        )
+        self.write_fixture_manifest(repository)
         return repository, skill
 
     def make_repo_with_documents(self):
@@ -1467,10 +1484,7 @@ class ValidatorTests(unittest.TestCase):
         (repository / "VERIFICATION.md").write_text(
             SYNTHETIC_STATIC_VERIFICATION, encoding="utf-8"
         )
-        (repository / "MANIFEST.json").write_text(
-            json.dumps({"manifest_version": 1, "files": {}}) + "\n",
-            encoding="utf-8",
-        )
+        self.write_fixture_manifest(repository)
         return repository, skill
 
     def check(self, report, name):

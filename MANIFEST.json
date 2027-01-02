@@ -3,17 +3,17 @@
   "package": "checkpoints",
   "version": "0.3.1",
   "license": "MIT",
-  "generated_at": "2027-01-01T23:42:42.303090+00:00",
+  "generated_at": "2027-01-02T11:06:34.088540+00:00",
   "coverage": "Every file under the package root except MANIFEST.json, generated caches and distribution archives. Review and handoff files live outside the package root.",
-  "file_count": 25,
+  "file_count": 27,
   "files": {
     "LICENSE": {
       "bytes": 1071,
       "sha256": "e852eb3179b101cd735576f517f6cc8f710b2aea41959e3ec7886c687dbaae65"
     },
     "README.md": {
-      "bytes": 4533,
-      "sha256": "3fbb506334020f9f6f07fd2ac81ea6e422e702f155e0c3e191c01228572cd994"
+      "bytes": 4675,
+      "sha256": "9e060b5ccdaee2f11ea9e8a7cf14cea20245c03803bd0c1fa651acb8535959f4"
     },
     "VERIFICATION.md": {
       "bytes": 3741,
@@ -96,12 +96,20 @@
       "sha256": "89676d16f551b80ff645c2d47db3a5cb39e5e41e85d10405bef391e25c191a3d"
     },
     "skills/productivity/checkpoints/scripts/test_render_checkpoint.py": {
-      "bytes": 81885,
-      "sha256": "3995246dae428f5b9c1d40038ccad1467454c7453f54ad4a6436c1f10d6187b9"
+      "bytes": 82335,
+      "sha256": "1455ce799061cd5bd76973eaba73e9844744acef49bf87f52a8350b9566100a9"
+    },
+    "skills/productivity/checkpoints/scripts/test_verify_manifest.py": {
+      "bytes": 5886,
+      "sha256": "f336650d4aa19164fd847518ed7b776a402be35a61858dabac128132b7e18957"
     },
     "skills/productivity/checkpoints/scripts/validate_package.py": {
-      "bytes": 19415,
-      "sha256": "d711435c9e5e7da362e84f7713e70473220e27faf1d754b443c950da9c7ffb78"
+      "bytes": 19654,
+      "sha256": "7b4407664a570a83aa35d0d85fbdad24b781edb23e28b696568fd76adfd24a89"
+    },
+    "skills/productivity/checkpoints/scripts/verify_manifest.py": {
+      "bytes": 5479,
+      "sha256": "03e680f2a3db045dd0706fefc67e48584bc885d1575d7afb028216e64a81b705"
     },
     "skills/productivity/checkpoints/templates/summary.html": {
       "bytes": 2708,
