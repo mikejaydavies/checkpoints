@@ -28,7 +28,9 @@ skills/productivity/checkpoints/
 │   ├── test_checkpoint_text.py
 │   ├── render_checkpoint.py
 │   ├── test_render_checkpoint.py
-│   └── validate_package.py
+│   ├── validate_package.py
+│   ├── verify_manifest.py
+│   └── test_verify_manifest.py
 └── templates/summary.html
 ```
 
@@ -74,6 +76,7 @@ From the repository root, also run:
 
 ```bash
 python3 skills/productivity/checkpoints/scripts/validate_package.py --repo-root .
+python3 skills/productivity/checkpoints/scripts/verify_manifest.py
 ```
 
 ## Safety boundaries
